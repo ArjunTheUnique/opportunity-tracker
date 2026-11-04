@@ -4,7 +4,7 @@ Scholarships, internships, government notifications, live exam notifications, ca
 
 Everything here is compiled from official portals and published coverage, then organised into four datasets. Each dataset comes as an **Excel workbook** (filterable), a **CSV** (reusable anywhere) and an **interactive HTML page** — and every HTML page now includes a **personal eligibility check**.
 
-Last updated: **29 October 2026**.
+Last updated: **5 November 2026**.
 
 ---
 
@@ -86,6 +86,8 @@ A scheduled job runs **twice a week (Mondays and Thursdays, 09:00 IST)**. Each r
 4. Pushes the updated files here and reports what was added
 
 ### Update log
+
+- **5 November 2026** — Full deadline sweep across all five lists. 95 entries whose stated last date had passed were moved to closed: 34 scholarships (mostly the National Scholarship Portal cycle that ended 31 October), 5 internships, 8 government job/exam notifications, 34 career-magazine entries and 14 live exam notifications. Every entry still open now carries its exact closing date, and anything closing within ten days shows the days remaining. Three APPSC notifications close today at 11:59 PM (Forest Range Officers 16/2026, Executive Officer Grade-III 23/2026, Supervisor Grade-I 13/2026), the five notifications extended to 9 November have four days left, and APPSC Group-II (37/2026, 686 posts) opens on 10 November. No new listings were added in this pass — it is a status and accuracy refresh only.
 
 - **29 October 2026** — APPSC extended the last date for five notifications (Group-I 07/2026, Assistant Environmental Engineer 08/2026, Horticulture Officer 19/2026, Hostel Welfare Officer Grade-II 25/2026, and Assistant Social Welfare / Tribal Welfare Officer 26/2026) to **9 November 2026**, with no further extension; all five rows updated. APPSC **Group-II (37/2026, 686 posts)** added with applications opening 10 November. Sixteen NSP scholarship schemes that were live on the portal but missing from the log were added (PM USP J&K/Ladakh, National Scholarship for PG Studies, PMSS for CAPF/Assam Rifles/Railways/police-martyrs' wards, ICAR PGS/NTS-PG/JRF-SRF, and the disability, ST and SC top-class schemes); **PM YASASVI Top Class Education in Schools** reopened to 30 November. The magazine log gained the November 2026 admissions/entrance entries (CLAT 2027, UGC NET and CSIR-UGC NET December 2026, NIFTEE 2027, NMAT 2026-27).
 
