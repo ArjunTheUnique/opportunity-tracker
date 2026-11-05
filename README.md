@@ -64,7 +64,7 @@ Magazines: Employment News · Pratiyogita Darpan · Competition Success Review �
 
 Currently open and recently closed recruitment and entrance-exam notifications, verified against official portals: APPSC, AP SLPRB, AP CET portals (EAPCET, ECET, ICET, PGECET, EdCET, LAWCET, POLYCET, PGCET, DEECET), AP High Court, Dr NTR UHS, UPSC, SSC, RRB, IBPS, SBI, RBI, NTA and defence bodies.
 
-`live-exam-notifications.csv` · `Live_Exam_Notifications.xlsx` · `Live_Exam_Notifications.html` (92 notifications, with eligibility check)
+`live-exam-notifications.csv` · `Live_Exam_Notifications.xlsx` · `Live_Exam_Notifications.html` (96 notifications, with eligibility check)
 
 Age limits here are taken **directly from each notification**, so the eligibility verdict is reliable. Where a notice gives only a birth-date window (or the age clause is in a detailed notice not yet published), the range is left blank rather than guessed.
 
@@ -86,6 +86,8 @@ A scheduled job runs **twice a week (Mondays and Thursdays, 09:00 IST)**. Each r
 4. Pushes the updated files here and reports what was added
 
 ### Update log
+
+- **5 November 2026 (verified pass, web search on)** — 20 scholarship rows corrected against the National Scholarship Portal itself: most NSP schemes were extended from 31 October to **30 November 2026** — PM-USP CSSS (renewal), PM YASASVI Top Class Education in College, AICTE Pragati, Saksham and Swanath, ICAR NTS-UG, PGS, NTS-PG and JRF/SRF, National Scholarship for PG Studies, PMSS for CAPF/Assam Rifles and for wards of police personnel martyred in terror or Naxal attacks, PM USP J&K/Ladakh, Post-Matric and Top Class Education for students with disabilities, National Renewable Energy Fellowship and Ishan Uday NER — and **NMMS to 15 November 2026**. Two schemes did close on 31 October and stay closed: Beedi/Cine/IOMC/LSDM pre- and post-matric, and Free Coaching for SCs, OBCs and PM CARES children. Four UPSC 2027 notifications added to the live exam list from the Commission's Programme of Examinations 2027: CISF AC(EXE) LDCE (notification 25 November 2026, apply to 15 December), NDA & NA (I) and CDS (I) 2027 (notification 2 December, apply to 22 December), CBI (DSP) LDCE (notification 16 December, apply to 5 January 2027) and Civil Services (Preliminary) 2027 (notification 13 January 2027, apply to 2 February 2027; prelims 23 May 2027). In the magazine log a SNAP 2025 row was closed and SNAP 2026 registration pinned to 25 November 2026.
 
 - **5 November 2026** — Full deadline sweep across all five lists. 95 entries whose stated last date had passed were moved to closed: 34 scholarships (mostly the National Scholarship Portal cycle that ended 31 October), 5 internships, 8 government job/exam notifications, 34 career-magazine entries and 14 live exam notifications. Every entry still open now carries its exact closing date, and anything closing within ten days shows the days remaining. Three APPSC notifications close today at 11:59 PM (Forest Range Officers 16/2026, Executive Officer Grade-III 23/2026, Supervisor Grade-I 13/2026), the five notifications extended to 9 November have four days left, and APPSC Group-II (37/2026, 686 posts) opens on 10 November. No new listings were added in this pass — it is a status and accuracy refresh only.
 
