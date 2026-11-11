@@ -4,7 +4,7 @@ Scholarships, internships, government notifications, live exam notifications, ca
 
 Everything here is compiled from official portals and published coverage, then organised into four datasets. Each dataset comes as an **Excel workbook** (filterable), a **CSV** (reusable anywhere) and an **interactive HTML page** — and every HTML page now includes a **personal eligibility check**.
 
-Last updated: **5 November 2026**.
+Last updated: **12 November 2026**.
 
 ---
 
@@ -86,6 +86,8 @@ A scheduled job runs **twice a week (Mondays and Thursdays, 09:00 IST)**. Each r
 4. Pushes the updated files here and reports what was added
 
 ### Update log
+
+- **12 November 2026 (status and accuracy refresh)** — Deadline sweep across all five lists. 37 entries whose stated last date had passed since the 5 November pass now show as closed: 12 government notifications (eight APPSC notifications extended to 9 November, RRB NTPC Graduate CEN 06/2026 and SSC NTPC Graduate CEN 06/2026 on 6 November, and two batches that closed on 5 November), 20 live exam notifications, 4 career-magazine entries and 1 internship. **APPSC Group-II Services (37/2026, 686 posts) now reads as open** — applications began on 10 November and close on 30 November 2026. Every open item's countdown was recalculated (the 19 National Scholarship Portal schemes on the extended 30 November deadline now show 18 days left, NMMS 3 days). Still open and closing within ten days: TES-57 (12 November), RRB NTPC Under-Graduate CEN 07/2026 (13 November), NMMS (15 November), NIFTEE 2027 (16 November), JEE Main 2027 Session 1 and APPSC Assistant Executive Engineer (22 November). The page counters on the Opportunity Finder (102 → 126), the magazine page (232 → 247) and the live exam page (88 → 96) were stale and now match their data, and the live page's "open now" figure was corrected to the 5 notifications taking applications today. **No new listings were added in this pass** — web verification was off for this run, so it is a status and accuracy refresh built strictly on dates already recorded and sourced in each row.
 
 - **5 November 2026 (verified pass, web search on)** — 20 scholarship rows corrected against the National Scholarship Portal itself: most NSP schemes were extended from 31 October to **30 November 2026** — PM-USP CSSS (renewal), PM YASASVI Top Class Education in College, AICTE Pragati, Saksham and Swanath, ICAR NTS-UG, PGS, NTS-PG and JRF/SRF, National Scholarship for PG Studies, PMSS for CAPF/Assam Rifles and for wards of police personnel martyred in terror or Naxal attacks, PM USP J&K/Ladakh, Post-Matric and Top Class Education for students with disabilities, National Renewable Energy Fellowship and Ishan Uday NER — and **NMMS to 15 November 2026**. Two schemes did close on 31 October and stay closed: Beedi/Cine/IOMC/LSDM pre- and post-matric, and Free Coaching for SCs, OBCs and PM CARES children. Four UPSC 2027 notifications added to the live exam list from the Commission's Programme of Examinations 2027: CISF AC(EXE) LDCE (notification 25 November 2026, apply to 15 December), NDA & NA (I) and CDS (I) 2027 (notification 2 December, apply to 22 December), CBI (DSP) LDCE (notification 16 December, apply to 5 January 2027) and Civil Services (Preliminary) 2027 (notification 13 January 2027, apply to 2 February 2027; prelims 23 May 2027). In the magazine log a SNAP 2025 row was closed and SNAP 2026 registration pinned to 25 November 2026.
 
