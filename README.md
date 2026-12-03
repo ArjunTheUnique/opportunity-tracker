@@ -54,7 +54,7 @@ opportunity-tracker/
 
 ### 1. `newspapers/` — press notifications log
 
-Coverage: **April – October 2026**, compiled from Eenadu (Pratibha), Sakshi (Education), Andhrajyothy, The Hindu and Times of India coverage, cross-checked against official portals.
+Coverage: **April 2026 – December 2026** (rolling), compiled from Eenadu (Pratibha), Sakshi (Education), Andhrajyothy, The Hindu and Times of India coverage, cross-checked against official portals.
 
 `Notifications_Log_Apr-Sep_2026.xlsx` · `scholarships.csv` (47) · `internships.csv` (36) · `govt-jobs-exams.csv` (40) · `Opportunity_Finder.html` (123 entries, with eligibility check)
 
@@ -88,7 +88,7 @@ Government work that is **not** regular commission recruitment: contract, tempor
 
 ### 5. `career-magazines/` — 8 career & exam magazines
 
-Coverage: **April 2025 – November 2026**. One Excel workbook per magazine, each with its own Overview and Log sheet. Sections: **scholarships & fellowships, internships, admissions / entrance exams** (government job recruitment deliberately excluded).
+Coverage: **April 2025 – November 2026** — more than 18 months, and rolling forward. One Excel workbook per magazine, each with its own Overview and Log sheet. Sections: **scholarships & fellowships, internships, admissions / entrance exams** (government job recruitment deliberately excluded).
 
 Magazines: Employment News · Pratiyogita Darpan · Competition Success Review · Civil Services Chronicle · Banking Services Chronicle · Samanya Gyan Darpan · Success Mirror · Udyoga Sopanam
 

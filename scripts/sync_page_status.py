@@ -38,6 +38,7 @@ DATASETS = [
         "page_key": ["name"],
         "csv_key": [0],
         "note_field": "statusNote",
+        "date_patterns": [r"(status refreshed )\d{1,2} [A-Za-z]{3,9} \d{4}"],
         "counters": [
             ("entries", lambda d: len(d)),
             ("scholarships", lambda d: sum(1 for x in d if x.get("type") == "scholarship")),
@@ -52,7 +53,7 @@ DATASETS = [
         "csv_key": [0, "Magazine"],
         "note_field": None,
         "counters": [("entries", lambda d: len(d))],
-        "date_pattern": r"(updated )\d{1,2} [A-Za-z]{3,9} \d{4}",
+        "date_patterns": [r"(updated )\d{1,2} [A-Za-z]{3,9} \d{4}"],
     },
     {
         "html": "live-exam-notifications/Live_Exam_Notifications.html",
@@ -66,7 +67,12 @@ DATASETS = [
             ("recruitments", lambda d: sum(1 for x in d if x.get("type") == "recruitment")),
             ("entrance exams", lambda d: sum(1 for x in d if x.get("type") in ("entrance-exam", "entrance"))),
         ],
-        "date_pattern": r"(status refreshed )\d{1,2} [A-Za-z]{3,9} \d{4}",
+        "date_patterns": [
+            r"(status refreshed )\d{1,2} [A-Za-z]{3,9} \d{4}",
+            r"(Last verified )\d{1,2} [A-Za-z]{3,9} \d{4}",
+            r"(as of )\d{1,2} [A-Za-z]{3,9} \d{4}",
+            r"(Status reflects the position on )\d{1,2} [A-Za-z]{3,9} \d{4}",
+        ],
     },
 ]
 
@@ -148,14 +154,15 @@ def update_counters(h: str, cfg: dict, data: list[dict]) -> tuple[str, list[str]
         if int(m.group(1)) != want:
             h = h[:m.start(1)] + str(want) + h[m.end(1):]
             changed.append(f"{label}: {m.group(1)} -> {want}")
-    if cfg.get("date_pattern"):
-        pat = re.compile(cfg["date_pattern"])
-        new = f"{pat.search(h).group(1)}{TODAY.day} {TODAY:%b} {TODAY.year}" if pat.search(h) else None
-        if new:
-            updated = pat.sub(new, h, count=1)
-            if updated != h:
-                h = updated
-                changed.append(f"date -> {TODAY.day} {TODAY:%b} {TODAY.year}")
+    stamp = f"{TODAY.day} {TODAY:%b} {TODAY.year}"
+    for pattern in cfg.get("date_patterns", []):
+        pat = re.compile(pattern)
+        if not pat.search(h):
+            continue
+        updated = pat.sub(lambda m: m.group(1) + stamp, h)
+        if updated != h:
+            h = updated
+            changed.append(f"{pat.search(h).group(0).split(' ')[0]} date -> {stamp}")
     return h, changed
 
 
