@@ -76,7 +76,7 @@ h2::before{content:'';width:4px;height:16px;border-radius:2px;background:var(--t
   <div>
     <h1>Opportunity Tracker</h1>
     <div class="sub">Scholarships, fellowships, internships, government notifications, live exam alerts and career-magazine coverage for students and job-seekers in India, with a strong Andhra Pradesh focus. Every tool below checks your own age, community and education level against what each notice actually states.</div>
-    <div class="meta">Last updated 12 November 2026 &middot; refreshed Mondays and Thursdays, 09:00 IST</div>
+    <div class="meta">Last updated 3 December 2026 &middot; refreshed Mondays and Thursdays, 09:00 IST</div>
   </div>
   <div class="statline">
     <div class="stat"><b>870</b><span>Entries</span></div>
@@ -146,6 +146,16 @@ h2::before{content:'';width:4px;height:16px;border-radius:2px;background:var(--t
 </div>
 
 <h2>What changed in this update</h2>
+<div class="chg">
+  <div class="date">3 December 2026</div>
+  <ul>
+    <li><b>Fellowships are now their own dataset</b> &mdash; 47 fellowships (21 government, 9 NGO/trust, 17 multinational or foreign-government), each tagged with its funder type: CSIR/UGC/DBT/ICMR/ICAR JRF, PMRF, INSPIRE, ANRF Ramanujan and N-PDF, AICTE ADF; Inlaks, Aga Khan, J N Tata, Narotam Sekhsaria, K C Mahindra, Rotary Peace; Gates Cambridge, Rhodes, Chevening, Commonwealth, Fulbright-Nehru, Erasmus Mundus, DAAD, Knight-Hennessy. Three rows left the scholarships list (50 &rarr; 47), and the Opportunity Finder now carries 123 entries.</li>
+    <li><b>Contract, temporary and outsourced posts added</b> &mdash; 15 posts open today (APCRDA, APMDC CFO, APGENCO Director, HBCH&amp;RC Visakhapatnam, ICMR young-professional and consultant posts), plus 35 source portals opened and checked: 5 carry contract posts today and 8 refused to load, recorded as unreachable rather than empty.</li>
+    <li><b>Exam cycles and predictions added</b> &mdash; 76 recurring exams and scholarship cycles with 228 cycle records and the window each is expected to open next: 25 high confidence (same fortnight for two or more cycles, or a published annual calendar), 22 medium, 29 low where the cycle is genuinely irregular.</li>
+    <li><b>A real scheduled job now exists</b> &mdash; the repository previously described a twice-weekly refresh that was never implemented. The deadline sweep now runs Mondays and Thursdays at 09:00 IST and can be started by hand from the Actions tab. Its first test pass found 99 stale statuses, 61 of them items still shown as open whose last date had already passed.</li>
+    <li><b>Live exam and magazine pages are unchanged in this pass</b> &mdash; their embedded statuses still date from 12 November, so the closed items above are corrected in the CSVs first and reach those pages on the next rebuild.</li>
+  </ul>
+</div>
 <div class="chg">
   <div class="date">12 November 2026</div>
   <ul>
