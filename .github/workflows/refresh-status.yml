@@ -2,7 +2,8 @@ name: Refresh deadlines and statuses
 
 # The repo previously claimed a twice-weekly refresh that did not exist.
 # This is that job: it recomputes every Status cell from the closing date
-# already recorded in the row, stamps the README date, and commits.
+# already recorded in the row, pushes those statuses into the HTML pages
+# (which carry their own copy of the data), stamps the README date, and commits.
 # Adding NEW listings still needs a research pass - this keeps the dates,
 # days-left and open/closed state honest in between.
 
@@ -46,6 +47,16 @@ jobs:
             echo '### Deadline sweep'
             echo '```'
             cat sweep.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Push statuses into the HTML pages
+        run: |
+          python3 scripts/sync_page_status.py | tee sync.log
+          {
+            echo '### Page status sync'
+            echo '```'
+            cat sync.log
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 

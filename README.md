@@ -116,8 +116,9 @@ A scheduled job, `.github/workflows/refresh-status.yml`, runs **twice a week (Mo
 
 1. Reads every dataset CSV and finds the closing date already recorded in each row
 2. Rewrites that row's `Status` with an exact "N days left", so nothing shows as open after its last date
-3. Updates the "Last updated" date above
-4. Commits and pushes only if something changed — the push then rebuilds the site
+3. Pushes those statuses into the HTML pages — each page carries its own copy of the data, so without this step the CSVs and the pages drift apart — and updates the page counters and "status refreshed" date
+4. Updates the "Last updated" date above
+5. Commits and pushes only if something changed — the push then rebuilds the site
 
 That job keeps dates and statuses honest. **Adding new listings is still a research pass**: entries are compiled from official portals and magazine coverage, checked by hand, and then rebuilt into the CSV, workbook and page together. Previously this README described a scheduled job that did not exist in the repository; the workflow above is the real one.
 
