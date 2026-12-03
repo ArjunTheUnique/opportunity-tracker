@@ -7,6 +7,13 @@ be uploaded by hand, or write access granted and the push re-run.
 
 ## What changed
 
+**New folder `contract-work/`**
+- `contract-work.csv` — 15 contract/temporary/outsourced posts open on 3 Dec 2026
+- `contract-work-sources.csv` — 35 source portals, each opened and recorded
+  (5 carry contract posts today, 8 did not load)
+- `Contract_Work.xlsx` — Overview, Open contract posts, Sources checked
+- `Contract_Work_Finder.html` — posts + the verified source table
+
 **New folder `exam-cycles/`**
 - `exam-cycles.csv` — 228 cycle records across 76 exams (2024-25 to 2026-27)
 - `Exam_Cycles.xlsx` — Overview, Predictions, Cycle history sheets
@@ -32,12 +39,13 @@ be uploaded by hand, or write access granted and the push re-run.
 - `scripts/refresh_status.py` — the sweep itself
 - `scripts/build_fellowships.py` — rebuilds the fellowships CSV, workbook and page
 - `scripts/build_exam_cycles.py` — rebuilds the exam-cycle CSV, workbook and prediction page
+- `scripts/build_contract_work.py` — rebuilds the contract-work CSV, workbook and page
 
 ## How to upload
 
 Drag-and-drop, keeping the folder structure:
 
-1. `fellowships/` and `exam-cycles/` → repository root (creates the folders)
+1. `fellowships/`, `exam-cycles/` and `contract-work/` → repository root (creates the folders)
 2. `.github/` and `scripts/` → repository root
 3. Overwrite `README.md`, `index.html`,
    `newspapers/scholarships.csv`, `newspapers/Opportunity_Finder.html`
