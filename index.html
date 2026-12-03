@@ -50,6 +50,7 @@ h2::before{content:'';width:4px;height:16px;border-radius:2px;background:var(--t
 .t-mag{background:var(--plum-bg);color:var(--plum)}
 .t-live{background:var(--red-bg);color:var(--red)}
 .t-study{background:var(--moss-bg);color:var(--moss)}
+.t-fel{background:rgba(29,93,140,.1);color:var(--blue)}
 .chg{border:1px solid var(--border-strong);border-radius:14px;background:var(--surface);padding:18px 22px}
 .chg .date{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--teal);font-weight:600;
   letter-spacing:.5px;text-transform:uppercase;margin-bottom:10px}
@@ -72,12 +73,12 @@ h2::before{content:'';width:4px;height:16px;border-radius:2px;background:var(--t
 <header class="hero">
   <div>
     <h1>Opportunity Tracker</h1>
-    <div class="sub">Scholarships, internships, government notifications, live exam alerts and career-magazine coverage for students and job-seekers in India, with a strong Andhra Pradesh focus. Every tool below checks your own age, community and education level against what each notice actually states.</div>
+    <div class="sub">Scholarships, fellowships, internships, government notifications, live exam alerts and career-magazine coverage for students and job-seekers in India, with a strong Andhra Pradesh focus. Every tool below checks your own age, community and education level against what each notice actually states.</div>
     <div class="meta">Last updated 12 November 2026 &middot; refreshed Mondays and Thursdays, 09:00 IST</div>
   </div>
   <div class="statline">
-    <div class="stat"><b>583</b><span>Entries</span></div>
-    <div class="stat"><b>4</b><span>Datasets</span></div>
+    <div class="stat"><b>627</b><span>Entries</span></div>
+    <div class="stat"><b>5</b><span>Datasets</span></div>
   </div>
 </header>
 
@@ -88,8 +89,16 @@ h2::before{content:'';width:4px;height:16px;border-radius:2px;background:var(--t
     <span class="tag t-sch">Scholarships</span>
     <h3>Scholarships, internships &amp; government notifications</h3>
     <p>One searchable board covering all three press-compiled lists, with an eligibility check against your profile.</p>
-    <div class="nums">50 scholarships &middot; 36 internships &middot; 40 govt jobs &amp; exams &middot; 126 entries total</div>
+    <div class="nums">47 scholarships &middot; 36 internships &middot; 40 govt jobs &amp; exams &middot; 123 entries total</div>
     <span class="go">Open the Opportunity Finder &rarr;</span>
+  </a>
+
+  <a class="card" href="fellowships/Fellowships_Finder.html">
+    <span class="tag t-fel">Fellowships</span>
+    <h3>Fellowships &mdash; government, NGO and multinational</h3>
+    <p>Stipend-bearing research and training programmes (JRF/SRF, post-doctoral, young professional) and named fellowships that fund study or research, in India and abroad. Filter by who funds it.</p>
+    <div class="nums">47 fellowships &middot; 21 government &middot; 9 NGO / trust &middot; 17 multinational &middot; 14 open now</div>
+    <span class="go">Open the Fellowships Finder &rarr;</span>
   </a>
 
   <a class="card" href="career-magazines/Career_Magazine_Finder.html">
@@ -160,6 +169,7 @@ h2::before{content:'';width:4px;height:16px;border-radius:2px;background:var(--t
 <h2>Download the raw data</h2>
 <div class="csvrow">
   <a href="newspapers/scholarships.csv">scholarships.csv</a>
+  <a href="fellowships/fellowships.csv">fellowships.csv</a>
   <a href="newspapers/internships.csv">internships.csv</a>
   <a href="newspapers/govt-jobs-exams.csv">govt-jobs-exams.csv</a>
   <a href="career-magazines/career-magazines-log.csv">career-magazines-log.csv</a>

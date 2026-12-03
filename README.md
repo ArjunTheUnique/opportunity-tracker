@@ -1,10 +1,10 @@
 # Opportunity Tracker
 
-Scholarships, internships, government notifications, live exam notifications, career-magazine coverage and study pathways for students and job-seekers in India, with a strong **Andhra Pradesh** focus.
+Scholarships, fellowships, internships, government notifications, live exam notifications, career-magazine coverage and study pathways for students and job-seekers in India, with a strong **Andhra Pradesh** focus.
 
-Everything here is compiled from official portals and published coverage, then organised into four datasets. Each dataset comes as an **Excel workbook** (filterable), a **CSV** (reusable anywhere) and an **interactive HTML page** — and every HTML page now includes a **personal eligibility check**.
+Everything here is compiled from official portals and published coverage, then organised into five datasets. Each dataset comes as an **Excel workbook** (filterable), a **CSV** (reusable anywhere) and an **interactive HTML page** — and every HTML page now includes a **personal eligibility check**.
 
-Last updated: **12 November 2026**.
+Last updated: **3 December 2026**.
 
 ---
 
@@ -18,6 +18,7 @@ Everything here is published as a browsable site — no download needed:
 |---|---|
 | Landing page — everything in one place | [/](https://arjuntheunique.github.io/opportunity-tracker/) |
 | Scholarships, internships & govt notifications | [/newspapers/Opportunity_Finder.html](https://arjuntheunique.github.io/opportunity-tracker/newspapers/Opportunity_Finder.html) |
+| Fellowships — government, NGO, multinational | [/fellowships/Fellowships_Finder.html](https://arjuntheunique.github.io/opportunity-tracker/fellowships/Fellowships_Finder.html) |
 | Career magazine content extraction | [/career-magazines/Career_Magazine_Finder.html](https://arjuntheunique.github.io/opportunity-tracker/career-magazines/Career_Magazine_Finder.html) |
 | Live AP state & central exam notifications | [/live-exam-notifications/Live_Exam_Notifications.html](https://arjuntheunique.github.io/opportunity-tracker/live-exam-notifications/Live_Exam_Notifications.html) |
 | Study pathways by level | [/study-pathways/Study_Pathways_Finder.html](https://arjuntheunique.github.io/opportunity-tracker/study-pathways/Study_Pathways_Finder.html) |
@@ -41,6 +42,7 @@ There's a **"Hide items I am not eligible for"** toggle, and the results bar cou
 ```
 opportunity-tracker/
 ├── newspapers/               Press notifications log (Apr-Oct 2026)
+├── fellowships/              Government, NGO and multinational fellowships
 ├── career-magazines/         8 career / exam magazines (Apr 2025 - Nov 2026)
 ├── live-exam-notifications/  Live AP state + central exam notifications (refreshed twice weekly)
 └── study-pathways/           "What to study next" after each education level
@@ -50,9 +52,17 @@ opportunity-tracker/
 
 Coverage: **April – October 2026**, compiled from Eenadu (Pratibha), Sakshi (Education), Andhrajyothy, The Hindu and Times of India coverage, cross-checked against official portals.
 
-`Notifications_Log_Apr-Sep_2026.xlsx` · `scholarships.csv` (50) · `internships.csv` (36) · `govt-jobs-exams.csv` (40) · `Opportunity_Finder.html` (126 entries, with eligibility check)
+`Notifications_Log_Apr-Sep_2026.xlsx` · `scholarships.csv` (47) · `internships.csv` (36) · `govt-jobs-exams.csv` (40) · `Opportunity_Finder.html` (123 entries, with eligibility check)
 
-### 2. `career-magazines/` — 8 career & exam magazines
+### 2. `fellowships/` — government, NGO and multinational fellowships
+
+**47 fellowships**, split out of the scholarships list so they can be read on their own: 21 government (CSIR/UGC/DBT/ICMR/ICAR JRF, PMRF, INSPIRE, ANRF Ramanujan and N-PDF, AICTE ADF, National Renewable Energy Fellowship), 9 NGO / foundation / trust (Inlaks, Aga Khan, J N Tata, Narotam Sekhsaria, Lady Meherbai D Tata, K C Mahindra, Rotary Peace, Homi Bhabha, DBT-Wellcome), and 17 multinational or foreign-government (Gates Cambridge, Rhodes, Chevening, Commonwealth, Fulbright-Nehru, Erasmus Mundus, DAAD EPOS, Knight-Hennessy, Google and Microsoft Research, QECS, Eiffel).
+
+A row qualifies as a fellowship when it is a stipend-bearing research or training programme, or a named fellowship that funds study or research. Plain fee-waiver and means-based scholarships stay in `newspapers/scholarships.csv`. Loan scholarships are repayable and are marked as such in the Award column.
+
+`Fellowships.xlsx` (Overview + Fellowships sheet, filterable) · `fellowships.csv` (47) · `Fellowships_Finder.html` (47 entries, filter by funder type, level, status and free text)
+
+### 3. `career-magazines/` — 8 career & exam magazines
 
 Coverage: **April 2025 – November 2026**. One Excel workbook per magazine, each with its own Overview and Log sheet. Sections: **scholarships & fellowships, internships, admissions / entrance exams** (government job recruitment deliberately excluded).
 
@@ -68,7 +78,7 @@ Currently open and recently closed recruitment and entrance-exam notifications, 
 
 Age limits here are taken **directly from each notification**, so the eligibility verdict is reliable. Where a notice gives only a birth-date window (or the age clause is in a detailed notice not yet published), the range is left blank rather than guessed.
 
-### 4. `study-pathways/` — what to study next
+### 5. `study-pathways/` — what to study next
 
 For each level completed — Class 10, Intermediate, ITI, Diploma, any Degree, B.Tech, Law, Medicine, PG — the courses you can pursue next, with entrance exams, eligibility, AP routes and career outcomes.
 
@@ -78,14 +88,18 @@ For each level completed — Class 10, Intermediate, ITI, Diploma, any Degree, B
 
 ## Automatic refresh
 
-A scheduled job runs **twice a week (Mondays and Thursdays, 09:00 IST)**. Each run:
+A scheduled job, `.github/workflows/refresh-status.yml`, runs **twice a week (Mondays and Thursdays, 09:00 IST)** and can also be started by hand from **Actions → Refresh deadlines and statuses → Run workflow**. Each run:
 
-1. Scrapes the 8 career magazines and the AP/central official portals for anything new
-2. Adds genuinely new entries (skipping duplicates, but keeping new cycles of a scheme as separate rows)
-3. Rebuilds the Excel, CSV and HTML files
-4. Pushes the updated files here and reports what was added
+1. Reads every dataset CSV and finds the closing date already recorded in each row
+2. Rewrites that row's `Status` with an exact "N days left", so nothing shows as open after its last date
+3. Updates the "Last updated" date above
+4. Commits and pushes only if something changed — the push then rebuilds the site
+
+That job keeps dates and statuses honest. **Adding new listings is still a research pass**: entries are compiled from official portals and magazine coverage, checked by hand, and then rebuilt into the CSV, workbook and page together. Previously this README described a scheduled job that did not exist in the repository; the workflow above is the real one.
 
 ### Update log
+
+- **3 December 2026 (fellowships split, scheduled job added)** — Fellowships are now their own dataset: `fellowships/` with 47 entries (21 government, 9 NGO/trust, 17 multinational/foreign), a workbook and a filterable finder page. Three rows left `scholarships.csv` (50 → 47) — ICAR JRF/SRF and the National Fellowship for ST students moved across, and the National Renewable Energy Fellowship is covered in the new file under its fuller entry. The Opportunity Finder and this README were updated to match (126 → 123 entries). A real scheduled job was added (`.github/workflows/refresh-status.yml`): the repository previously had none, so the twice-weekly claim in this file was not true. Its first test run found 99 stale statuses, 61 of them items still shown as open whose last date had already passed.
 
 - **12 November 2026 (status and accuracy refresh)** — Deadline sweep across all five lists. 37 entries whose stated last date had passed since the 5 November pass now show as closed: 12 government notifications (eight APPSC notifications extended to 9 November, RRB NTPC Graduate CEN 06/2026 and SSC NTPC Graduate CEN 06/2026 on 6 November, and two batches that closed on 5 November), 20 live exam notifications, 4 career-magazine entries and 1 internship. **APPSC Group-II Services (37/2026, 686 posts) now reads as open** — applications began on 10 November and close on 30 November 2026. Every open item's countdown was recalculated (the 19 National Scholarship Portal schemes on the extended 30 November deadline now show 18 days left, NMMS 3 days). Still open and closing within ten days: TES-57 (12 November), RRB NTPC Under-Graduate CEN 07/2026 (13 November), NMMS (15 November), NIFTEE 2027 (16 November), JEE Main 2027 Session 1 and APPSC Assistant Executive Engineer (22 November). The page counters on the Opportunity Finder (102 → 126), the magazine page (232 → 247) and the live exam page (88 → 96) were stale and now match their data, and the live page's "open now" figure was corrected to the 5 notifications taking applications today. **No new listings were added in this pass** — web verification was off for this run, so it is a status and accuracy refresh built strictly on dates already recorded and sourced in each row.
 

@@ -1,0 +1,68 @@
+name: Refresh deadlines and statuses
+
+# The repo previously claimed a twice-weekly refresh that did not exist.
+# This is that job: it recomputes every Status cell from the closing date
+# already recorded in the row, stamps the README date, and commits.
+# Adding NEW listings still needs a research pass - this keeps the dates,
+# days-left and open/closed state honest in between.
+
+on:
+  schedule:
+    # 09:00 IST on Mondays and Thursdays (03:30 UTC)
+    - cron: '30 3 * * 1,4'
+  workflow_dispatch:
+    inputs:
+      note:
+        description: 'Optional note to add to the commit message'
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deadline-sweep
+  cancel-in-progress: false
+
+jobs:
+  sweep:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Recompute statuses from recorded deadlines
+        id: sweep
+        run: |
+          python3 scripts/refresh_status.py --stamp-readme | tee sweep.log
+          {
+            echo '### Deadline sweep'
+            echo '```'
+            cat sweep.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit and push if anything changed
+        env:
+          NOTE: ${{ inputs.note }}
+        run: |
+          if git diff --quiet; then
+            echo "No status changes today - nothing to commit."
+            echo "No status changes today." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git config user.name  "opportunity-tracker-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          MSG="Deadline sweep $(TZ=Asia/Kolkata date +%d-%b-%Y)"
+          if [ -n "$NOTE" ]; then MSG="$MSG - $NOTE"; fi
+          git commit -m "$MSG"
+          git push origin HEAD:main
+          echo "Pushed: $MSG" >> "$GITHUB_STEP_SUMMARY"
