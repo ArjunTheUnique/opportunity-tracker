@@ -2,7 +2,7 @@
 
 Scholarships, fellowships, internships, government notifications, live exam notifications, career-magazine coverage and study pathways for students and job-seekers in India, with a strong **Andhra Pradesh** focus.
 
-Everything here is compiled from official portals and published coverage, then organised into five datasets. Each dataset comes as an **Excel workbook** (filterable), a **CSV** (reusable anywhere) and an **interactive HTML page** — and every HTML page now includes a **personal eligibility check**.
+Everything here is compiled from official portals and published coverage, then organised into six datasets. Each dataset comes as an **Excel workbook** (filterable), a **CSV** (reusable anywhere) and an **interactive HTML page** — and every HTML page now includes a **personal eligibility check**.
 
 Last updated: **3 December 2026**.
 
@@ -19,6 +19,7 @@ Everything here is published as a browsable site — no download needed:
 | Landing page — everything in one place | [/](https://arjuntheunique.github.io/opportunity-tracker/) |
 | Scholarships, internships & govt notifications | [/newspapers/Opportunity_Finder.html](https://arjuntheunique.github.io/opportunity-tracker/newspapers/Opportunity_Finder.html) |
 | Fellowships — government, NGO, multinational | [/fellowships/Fellowships_Finder.html](https://arjuntheunique.github.io/opportunity-tracker/fellowships/Fellowships_Finder.html) |
+| Exam cycles & next expected openings | [/exam-cycles/Exam_Cycles_Predictions.html](https://arjuntheunique.github.io/opportunity-tracker/exam-cycles/Exam_Cycles_Predictions.html) |
 | Career magazine content extraction | [/career-magazines/Career_Magazine_Finder.html](https://arjuntheunique.github.io/opportunity-tracker/career-magazines/Career_Magazine_Finder.html) |
 | Live AP state & central exam notifications | [/live-exam-notifications/Live_Exam_Notifications.html](https://arjuntheunique.github.io/opportunity-tracker/live-exam-notifications/Live_Exam_Notifications.html) |
 | Study pathways by level | [/study-pathways/Study_Pathways_Finder.html](https://arjuntheunique.github.io/opportunity-tracker/study-pathways/Study_Pathways_Finder.html) |
@@ -43,6 +44,7 @@ There's a **"Hide items I am not eligible for"** toggle, and the results bar cou
 opportunity-tracker/
 ├── newspapers/               Press notifications log (Apr-Oct 2026)
 ├── fellowships/              Government, NGO and multinational fellowships
+├── exam-cycles/              Cycle history and next expected opening per exam
 ├── career-magazines/         8 career / exam magazines (Apr 2025 - Nov 2026)
 ├── live-exam-notifications/  Live AP state + central exam notifications (refreshed twice weekly)
 └── study-pathways/           "What to study next" after each education level
@@ -62,7 +64,17 @@ A row qualifies as a fellowship when it is a stipend-bearing research or trainin
 
 `Fellowships.xlsx` (Overview + Fellowships sheet, filterable) · `fellowships.csv` (47) · `Fellowships_Finder.html` (47 entries, filter by funder type, level, status and free text)
 
-### 3. `career-magazines/` — 8 career & exam magazines
+### 3. `exam-cycles/` — cycle history and predictions
+
+**76 recurring exams and scholarship cycles, 228 cycle records** covering 2024-25 to 2026-27. For each exam the page shows the notification date, application window and exam date of the last three cycles, then the window it is expected to open next with a confidence level.
+
+Groups: UPSC (11), SSC (7), RRB/Railways (6), banking — IBPS/SBI/RBI/NABARD (10), APPSC (10), AP police and recruitment (3), AP entrance tests (9), national entrance tests (15), scholarship cycles (5).
+
+Confidence is earned, not assumed: **high** (25) where the exam opened in the same fortnight for two or more cycles or the body published an annual calendar, **medium** (22) where the cycle drifted by weeks, **low** (29) where it is irregular — APPSC Group-I, NABARD Grade A, SBI Junior Associate. A date the source did not publish reads "not stated" rather than being guessed.
+
+`Exam_Cycles.xlsx` (Overview, Predictions, Cycle history) · `exam-cycles.csv` (228) · `Exam_Cycles_Predictions.html` (76 exams, filter by group, confidence and free text)
+
+### 4. `career-magazines/` — 8 career & exam magazines
 
 Coverage: **April 2025 – November 2026**. One Excel workbook per magazine, each with its own Overview and Log sheet. Sections: **scholarships & fellowships, internships, admissions / entrance exams** (government job recruitment deliberately excluded).
 
@@ -78,7 +90,7 @@ Currently open and recently closed recruitment and entrance-exam notifications, 
 
 Age limits here are taken **directly from each notification**, so the eligibility verdict is reliable. Where a notice gives only a birth-date window (or the age clause is in a detailed notice not yet published), the range is left blank rather than guessed.
 
-### 5. `study-pathways/` — what to study next
+### 6. `study-pathways/` — what to study next
 
 For each level completed — Class 10, Intermediate, ITI, Diploma, any Degree, B.Tech, Law, Medicine, PG — the courses you can pursue next, with entrance exams, eligibility, AP routes and career outcomes.
 
@@ -99,7 +111,7 @@ That job keeps dates and statuses honest. **Adding new listings is still a resea
 
 ### Update log
 
-- **3 December 2026 (fellowships split, scheduled job added)** — Fellowships are now their own dataset: `fellowships/` with 47 entries (21 government, 9 NGO/trust, 17 multinational/foreign), a workbook and a filterable finder page. Three rows left `scholarships.csv` (50 → 47) — ICAR JRF/SRF and the National Fellowship for ST students moved across, and the National Renewable Energy Fellowship is covered in the new file under its fuller entry. The Opportunity Finder and this README were updated to match (126 → 123 entries). A real scheduled job was added (`.github/workflows/refresh-status.yml`): the repository previously had none, so the twice-weekly claim in this file was not true. Its first test run found 99 stale statuses, 61 of them items still shown as open whose last date had already passed.
+- **3 December 2026 (exam cycles, fellowships split, scheduled job added)** — New `exam-cycles/` dataset: 76 recurring exams and scholarship cycles with 228 cycle records (2024-25 to 2026-27) and the window each is expected to open next, with a confidence level. It exists so a closed exam still tells you when to look again. Also: Fellowships are now their own dataset: `fellowships/` with 47 entries (21 government, 9 NGO/trust, 17 multinational/foreign), a workbook and a filterable finder page. Three rows left `scholarships.csv` (50 → 47) — ICAR JRF/SRF and the National Fellowship for ST students moved across, and the National Renewable Energy Fellowship is covered in the new file under its fuller entry. The Opportunity Finder and this README were updated to match (126 → 123 entries). A real scheduled job was added (`.github/workflows/refresh-status.yml`): the repository previously had none, so the twice-weekly claim in this file was not true. Its first test run found 99 stale statuses, 61 of them items still shown as open whose last date had already passed.
 
 - **12 November 2026 (status and accuracy refresh)** — Deadline sweep across all five lists. 37 entries whose stated last date had passed since the 5 November pass now show as closed: 12 government notifications (eight APPSC notifications extended to 9 November, RRB NTPC Graduate CEN 06/2026 and SSC NTPC Graduate CEN 06/2026 on 6 November, and two batches that closed on 5 November), 20 live exam notifications, 4 career-magazine entries and 1 internship. **APPSC Group-II Services (37/2026, 686 posts) now reads as open** — applications began on 10 November and close on 30 November 2026. Every open item's countdown was recalculated (the 19 National Scholarship Portal schemes on the extended 30 November deadline now show 18 days left, NMMS 3 days). Still open and closing within ten days: TES-57 (12 November), RRB NTPC Under-Graduate CEN 07/2026 (13 November), NMMS (15 November), NIFTEE 2027 (16 November), JEE Main 2027 Session 1 and APPSC Assistant Executive Engineer (22 November). The page counters on the Opportunity Finder (102 → 126), the magazine page (232 → 247) and the live exam page (88 → 96) were stale and now match their data, and the live page's "open now" figure was corrected to the 5 notifications taking applications today. **No new listings were added in this pass** — web verification was off for this run, so it is a status and accuracy refresh built strictly on dates already recorded and sourced in each row.
 
