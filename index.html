@@ -146,8 +146,8 @@ h2::before{content:'';width:4px;height:16px;border-radius:2px;background:var(--t
   <a class="card" href="personal-roadmap/Mechanical_Career_Roadmap.html">
     <span class="tag t-study">Personal shortlist</span>
     <h3>Mechanical MTech &rarr; Rs 1 lakh a month</h3>
-    <p>A shortlist built for one profile &mdash; 31, MTech Mechanical, 1 to 3 years experience, open category &mdash; with the age limit each notice prints, the pay level behind each number, and the twelve-month calendar that follows.</p>
-    <div class="nums">13 lanes &middot; 16 age ceilings checked &middot; 1 open today &middot; 7 in the next twelve months</div>
+    <p>A shortlist built for one profile &mdash; born 2 October 1995, EWS, MTech Mechanical, 1 to 3 years experience &mdash; with the age limit each notice prints, the pay level behind each number, two prep targets that do not close on age, and the twelve-month calendar. Days-left badges and the open-window counter refresh with the twice-weekly sweep.</p>
+    <div class="nums">13 lanes &middot; 16 age ceilings checked &middot; 2 Civil Services attempts &middot; 1 window open today</div>
     <span class="go">Open the career roadmap &rarr;</span>
   </a>
 
@@ -157,8 +157,10 @@ h2::before{content:'';width:4px;height:16px;border-radius:2px;background:var(--t
 <div class="chg">
   <div class="date">6 December 2026</div>
   <ul>
-    <li><b>A personal shortlist page added</b> &mdash; <a href="personal-roadmap/Mechanical_Career_Roadmap.html">Mechanical MTech to Rs 1 lakh a month</a>, built for one profile: 31 years old, MTech Mechanical, 1 to 3 years of experience, open category. Thirteen lanes, each carrying the age limit the notice itself prints and the date it reckons age on, plus the pay level behind each figure and the next expected window.</li>
-    <li><b>The finding worth acting on</b> &mdash; at 31 in the open category the entry-level central pipeline has already closed on age: ESE 30, ISRO 28, BHEL 27 (29 with a two-year PG), NTPC 27, GAIL 26, NHPC 30, SSC JE 30. What remains is state PSC engineering posts at 44, Civil Services at 32 for one cycle, RRB JE at 33, and the PSU experienced and lateral grades at 32 to 36.</li>
+    <li><b>A personal shortlist page added</b> &mdash; <a href="personal-roadmap/Mechanical_Career_Roadmap.html">Mechanical MTech to Rs 1 lakh a month</a>, built for one profile: born 2 October 1995, EWS, MTech Mechanical, 1 to 3 years of experience. Thirteen lanes, each carrying the age limit the notice itself prints and the date it reckons age on, plus the pay level behind each figure and the next expected window.</li>
+    <li><b>The finding worth acting on</b> &mdash; EWS adds 10 percent of vacancies and no years in central recruitment, so the entry-level pipeline stays shut: ESE 30, ISRO 28, BHEL 27 (29 with a two-year PG), NTPC 27, GAIL 26, NHPC 30, SSC JE 30. What remains is state PSC engineering posts at 44, which becomes 49 because AP and Telangana give EWS the same five years as BCs; Civil Services at 32 for the 2027 and 2028 cycles only; RRB JE at 33; and the PSU experienced and lateral grades at 32 to 36.</li>
+    <li><b>Two prep targets named</b> &mdash; APPSC and TGPSC Assistant Executive Engineer, prep-based and open until 49 with the next cycle about a year out, and Civil Services 2028 as the second and last attempt the date of birth allows. RRB JE is the fallback, and the seven entry-level central routes are marked as not worth preparing for.</li>
+    <li><b>The roadmap now updates itself</b> &mdash; <code>scripts/sync_roadmap.py</code> runs inside the same Monday and Thursday sweep as the other datasets. It recomputes every days-left badge from the recorded closing date, flips a lane to Closed once that date passes, and recounts the open-window counter without counting lanes already shut on age.</li>
     <li><b>One window open today</b> &mdash; NLC India Advt 11/2026, 145 executive posts from E2 to E7, with the E-3 grade open to age 32 and a CTC of about Rs 17.4 lakh a year. Registration closes 19 December 2026.</li>
     <li><b>The page checks your own date of birth</b> &mdash; enter a date of birth and a category and every row is re-tested on that notice own cut-off date, so an extended deadline or a different crucial date does not silently change the answer.</li>
   </ul>

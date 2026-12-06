@@ -113,6 +113,17 @@ tr.dimmed td{opacity:.45}
   background:var(--surface);border:2px solid var(--teal)}
 .tl b{display:block;color:var(--text);font-family:'IBM Plex Mono',monospace;font-size:12px;
   letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}
+.tracks{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-bottom:16px}
+.track{border:1px solid var(--border);border-radius:13px;background:var(--surface);padding:16px 18px}
+.track .rank{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--faint);display:block;margin-bottom:6px}
+.track h4{font-size:15px;margin-bottom:7px;line-height:1.35}
+.track p{font-size:13px;line-height:1.62;color:var(--dim)}
+.track dl{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;margin-top:11px;
+  font-size:12.5px;border-top:1px dashed var(--border);padding-top:11px}
+.track dt{color:var(--faint);font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.05em;
+  text-transform:uppercase;padding-top:3px;white-space:nowrap}
+.track dd{color:var(--text);margin:0;line-height:1.5}
 ol.steps{counter-reset:s;list-style:none;display:grid;gap:12px}
 ol.steps li{counter-increment:s;border:1px solid var(--border);border-radius:11px;background:var(--surface);
   padding:14px 16px 14px 52px;position:relative;font-size:13.5px;line-height:1.6;color:var(--dim)}
@@ -141,20 +152,20 @@ ol.steps b{display:block;color:var(--text);font-size:14px;margin-bottom:3px}
 <header class="hero">
   <div>
     <h1>Mechanical MTech &rarr; Rs 1 lakh a month</h1>
-    <div class="sub">A shortlist built for one profile: 31 years old, MTech in Mechanical Engineering, 1 to 3 years of post-qualification experience, open category, target about Rs 1 lakh a month on the government or PSU route, India or abroad. Every age limit below is the number the notice itself prints, with the date it reckons age on.</div>
-    <div class="meta">Compiled 6 December 2026 &middot; 13 lanes &middot; 16 age ceilings checked</div>
+    <div class="sub">A shortlist built for one profile: 31 years old, MTech in Mechanical Engineering, 1 to 3 years of post-qualification experience, EWS, target about Rs 1 lakh a month on the government or PSU route. Every age limit below is the number the notice itself prints, with the date it reckons age on.</div>
+    <div class="meta">Built for: born 2 October 1995 &middot; EWS &middot; MTech Mechanical &middot; 1 to 3 years experience &middot; 13 lanes, 16 age ceilings checked &middot; statuses refreshed <span id="refreshed">6 Dec 2026</span></div>
   </div>
   <div class="statline">
-    <div class="stat"><b>1</b><span>Open today</span></div>
-    <div class="stat"><b>7</b><span>Next 12 months</span></div>
+    <div class="stat"><b id="stat-open">1</b><span>Open today</span></div>
+    <div class="stat"><b>2</b><span>Civil Services attempts</span></div>
   </div>
 </header>
 
 <h2><span class="kicker">The finding</span>The age wall is the whole story</h2>
-<p class="lede">The pay target is not the hard part. At 31 in the open category, almost every <b>entry-level</b> engineering job in the central government and the PSUs has already closed on age: engineering services caps at 30, ISRO at 28, BHEL at 27, NTPC at 27, GAIL at 26, NHPC at 30, SSC Junior Engineer at 30. An MTech adds two years to BHEL and nothing anywhere else. What stays open is the set of routes with higher ceilings, and those are the ones worth your next twelve months.</p>
+<p class="lede">The pay target is not the hard part. At 31 with EWS, almost every <b>entry-level</b> engineering job in the central government and the PSUs has already closed on age: engineering services caps at 30, ISRO at 28, BHEL at 27, NTPC at 27, GAIL at 26, NHPC at 30, SSC Junior Engineer at 30. An MTech adds two years to BHEL and nothing anywhere else. What stays open is the set of routes with higher ceilings, and those are the ones worth your next twelve months.</p>
 
 <table>
-<thead><tr><th>Route</th><th>Age cap (open category)</th><th>Where that leaves you at 31</th></tr></thead>
+<thead><tr><th>Route</th><th>Age cap (OC / EWS)</th><th>Where that leaves you at 31</th></tr></thead>
 <tbody>
 <tr><td class="role">UPSC ESE / IES (engineering services)</td><td class="age">30</td><td class="when">Closed. Notification 16 Sep 2026, prelims 31 Jan 2027; upper age 30 on 1 Jan 2027</td></tr>
 <tr><td class="role">ISRO Scientist / Engineer SC (GATE route)</td><td class="age">28</td><td class="when">Closed. Cap 28 on 17 Aug 2026, GATE 2025 or 2026 score</td></tr>
@@ -196,12 +207,13 @@ ol.steps b{display:block;color:var(--text);font-size:14px;margin-bottom:3px}
   <div class="controls">
     <div class="field">
       <label for="dob">Date of birth</label>
-      <input type="date" id="dob" min="1980-01-01" max="2008-01-01">
+      <input type="date" id="dob" value="1995-10-02" min="1980-01-01" max="2008-01-01">
     </div>
     <div class="field">
       <label for="cat">Category</label>
       <select id="cat">
         <option value="OC">OC / general</option>
+        <option value="EWS" selected>EWS</option>
         <option value="OBC">OBC (non-creamy layer)</option>
         <option value="SC">SC</option>
         <option value="ST">ST</option>
@@ -225,21 +237,68 @@ ol.steps b{display:block;color:var(--text);font-size:14px;margin-bottom:3px}
 <table id="shortlist">
 <thead><tr><th>Role and body</th><th>Age cap</th><th>Pay</th><th>Experience</th><th>Next window</th><th>Verdict</th></tr></thead>
 <tbody>
-<tr data-max="44" data-relax="all5" data-ref="2027-07-01" data-exp="0"><td class="role">Assistant Executive Engineer (Mechanical)<small>APPSC - Andhra Pradesh</small></td><td class="age">44 years</td><td><span class="money">Rs 57,100 - 1,47,760 (AP RPS 2022)</span><br><span class="when">approx Rs 85,000 - 1,00,000 gross</span></td><td class="when">None</td><td class="when">2027 cycle expected. The 2026 window (503 posts, incl. 21 AEE Mechanical in Water Resources) closed 22 Nov 2026</td><td><span class="chip c-watch">Watch - next cycle</span> <span class="chip c-watch js-verdict" style="display:none"></span></td></tr>
-<tr data-max="44" data-relax="all5" data-ref="2027-07-01" data-exp="0"><td class="role">Assistant Executive Engineer (Mechanical / Electrical / Civil)<small>TGPSC - Telangana</small></td><td class="age">44 years</td><td><span class="money">Rs 54,220 - 1,33,630 (TG RPS)</span><br><span class="when">approx Rs 80,000 - 95,000 gross</span></td><td class="when">None</td><td class="when">2026 cycle (290 posts) closed July 2026, exams Oct 2026. Next cycle expected 2027</td><td><span class="chip c-watch">Watch - next cycle</span> <span class="chip c-watch js-verdict" style="display:none"></span></td></tr>
-<tr data-max="42" data-relax="all5" data-ref="2027-07-01" data-exp="0"><td class="role">Deputy Collector, Commercial Tax Officer, Group-I / Group-II<small>APPSC and TGPSC</small></td><td class="age">42 years</td><td><span class="money">Level 10 - 11 (Rs 56,100 - 67,700 basic)</span><br><span class="when">approx Rs 90,000 - 1,15,000 gross</span></td><td class="when">None</td><td class="when">APPSC Group-II 37/2026 (686 posts) closed 30 Nov 2026. Group-I and Group-II next cycles expected 2027</td><td><span class="chip c-watch">Watch - next cycle</span> <span class="chip c-watch js-verdict" style="display:none"></span></td></tr>
-<tr data-max="32" data-relax="std" data-ref="2027-08-01" data-exp="0"><td class="role">Civil Services 2027 (IAS / IPS / IRS / IFS)<small>Union Public Service Commission</small></td><td class="age">32 years</td><td><span class="money">Level 10 onwards (Rs 56,100 basic plus allowances)</span><br><span class="when">approx Rs 95,000 - 1,15,000 gross at entry</span></td><td class="when">None</td><td class="when">Notification 13 Jan 2027, apply by 2 Feb 2027. Age limit 32 as on 1 Aug 2027, so you must be born on or after 2 Aug 1995</td><td><span class="chip c-watch">One attempt - verify your date of birth</span> <span class="chip c-watch js-verdict" style="display:none"></span></td></tr>
-<tr data-max="32" data-relax="std" data-ref="2026-11-01" data-exp="3"><td class="role">Executive, E3 grade (Deputy Manager)<small>NLC India Limited, Advt 11/2026</small></td><td class="age">32 years</td><td><span class="money">Rs 60,000 - 1,80,000 (CTC about Rs 17.4 lakh a year)</span><br><span class="when">approx Rs 1,45,000 CTC</span></td><td class="when">3 years</td><td class="when">OPEN NOW - 145 posts across 25 posts from E2 to E7. Registration closes 19 Dec 2026, final submission 22 Dec 2026</td><td><span class="chip c-open">Open now - check the post-wise discipline and experience</span> <span class="chip c-watch js-verdict" style="display:none"></span></td></tr>
-<tr data-max="33" data-relax="std" data-ref="2026-09-01" data-exp="1"><td class="role">Senior Engineer (Mechanical), E-2, fixed tenure<small>Solar Energy Corporation of India (SECI)</small></td><td class="age">33 years</td><td><span class="money">Rs 9.9 - 11.7 lakh a year</span><br><span class="when">approx Rs 83,000 - 97,000</span></td><td class="when">1 year</td><td class="when">2026 round closed Aug-Sep 2026. Recurs roughly yearly and takes 1 year of post-qualification experience</td><td><span class="chip c-watch">Watch - recurs</span> <span class="chip c-watch js-verdict" style="display:none"></span></td></tr>
-<tr data-max="35" data-relax="std" data-ref="2026-06-01" data-exp="4"><td class="role">Senior Engineer E-III, fixed tenure (Mechanical)<small>Bharat Electronics Limited (BEL)</small></td><td class="age">35 years</td><td><span class="money">Rs 50,000 - 1,60,000</span><br><span class="when">approx Rs 1,20,000 CTC</span></td><td class="when">4 years</td><td class="when">Unit-wise adverts through the year (Panchkula, Ghaziabad, Bengaluru, Hyderabad). Needs 4 years of post-qualification experience</td><td><span class="chip c-watch">Watch - rolling</span> <span class="chip c-watch js-verdict" style="display:none"></span></td></tr>
-<tr data-max="32" data-relax="std" data-ref="2026-05-25" data-exp="4"><td class="role">Engineer (Contracts and Materials), E-2<small>NTPC Limited</small></td><td class="age">32 years</td><td><span class="money">Rs 50,000 - 1,60,000 IDA</span><br><span class="when">approx Rs 1,20,000 CTC</span></td><td class="when">4 years</td><td class="when">Advt 06B/26 closed May 2026. Needs 4 years of executive experience, 2 of them in contracts or procurement</td><td><span class="chip c-watch">Watch - recurs</span> <span class="chip c-watch js-verdict" style="display:none"></span></td></tr>
-<tr data-max="34" data-relax="std" data-ref="2026-04-01" data-exp="3"><td class="role">Technical Officer / experienced engineer<small>BPCL</small></td><td class="age">34 years</td><td><span class="money">E-grade IDA scale</span><br><span class="when">approx Rs 1,00,000 - 1,30,000</span></td><td class="when">3 years</td><td class="when">2026 experienced-professionals round closed. Recurs through the year</td><td><span class="chip c-watch">Watch - recurs</span> <span class="chip c-watch js-verdict" style="display:none"></span></td></tr>
-<tr data-max="33" data-relax="std" data-ref="2027-01-01" data-exp="0"><td class="role">Junior Engineer (Mechanical), Level 6<small>Railway Recruitment Boards, CEN 04/2026</small></td><td class="age">33 years</td><td><span class="money">Level 6, Rs 35,400 basic</span><br><span class="when">approx Rs 55,000 - 65,000 gross</span></td><td class="when">None</td><td class="when">CEN 04/2026 (3,993 posts, later revised to 4,487) closed Sept 2026, CBT dates running now. Next CEN expected 2027-28</td><td><span class="chip c-watch">Watch - next cycle. Pay is below your target</span> <span class="chip c-watch js-verdict" style="display:none"></span></td></tr>
-<tr data-max="30" data-relax="std" data-ref="2026-12-26" data-exp="0"><td class="role">Trainee Engineer (Mechanical), E-2<small>NHPC Limited</small></td><td class="age">30 years</td><td><span class="money">Rs 50,000 - 1,60,000 IDA</span><br><span class="when">approx Rs 1,20,000 CTC</span></td><td class="when">None</td><td class="when">205 posts (53 mechanical) open until 26 Dec 2026, but the age cap is 30 on 26 Dec 2026</td><td><span class="chip c-shut">Closed to you on age</span> <span class="chip c-watch js-verdict" style="display:none"></span></td></tr>
-<tr data-max="27" data-relax="std" data-ref="2026-11-01" data-exp="0"><td class="role">Engineer Trainee (Mechanical)<small>BHEL</small></td><td class="age">27 years</td><td><span class="money">E-1 / E-2 IDA scale</span><br><span class="when">approx Rs 85,000 - 1,00,000</span></td><td class="when">None</td><td class="when">200 posts (80 mechanical) open until 28 Dec 2026. Cap is 27 years, or 29 for a two-year full-time postgraduate degree, so an MTech gets you to 29 and no further</td><td><span class="chip c-shut">Closed to you on age</span> <span class="chip c-watch js-verdict" style="display:none"></span></td></tr>
-<tr data-max="99" data-relax="none" data-ref="2027-01-01" data-exp="3"><td class="role">Mechanical engineer, EPC / O and M contractor<small>Gulf EPC and operator contractors (Saudi Arabia, UAE, Qatar, Oman)</small></td><td class="age">No statutory cap</td><td><span class="money">Tax-free salary in local currency</span><br><span class="when">approx Rs 1.5 - 2.5 lakh equivalent at 3-5 years experience</span></td><td class="when">3 years</td><td class="when">Rolling. Not a government route - this replaces the PSU goal rather than adding to it</td><td><span class="chip c-alt">Alternative, not a PSU lane</span> <span class="chip c-watch js-verdict" style="display:none"></span></td></tr>
+<tr data-id="assistant-executive-engineer-mechanical" data-close="" data-max="44" data-relax="all5" data-ref="2027-07-01" data-exp="0"><td class="role">Assistant Executive Engineer (Mechanical)<small>APPSC - Andhra Pradesh</small></td><td class="age">44 years</td><td><span class="money">Rs 57,100 - 1,47,760 (AP RPS 2022)</span><br><span class="when">approx Rs 85,000 - 1,00,000 gross</span></td><td class="when">None</td><td class="when">2027 cycle expected. The 2026 window (503 posts, incl. 21 AEE Mechanical in Water Resources) closed 22 Nov 2026</td><td><span class="chip c-watch">Watch - next cycle</span>  <span class="chip c-watch js-verdict" style="display:none"></span></td></tr>
+<tr data-id="assistant-executive-engineer-mechanical-electrical-civil" data-close="" data-max="44" data-relax="all5" data-ref="2027-07-01" data-exp="0"><td class="role">Assistant Executive Engineer (Mechanical / Electrical / Civil)<small>TGPSC - Telangana</small></td><td class="age">44 years</td><td><span class="money">Rs 54,220 - 1,33,630 (TG RPS)</span><br><span class="when">approx Rs 80,000 - 95,000 gross</span></td><td class="when">None</td><td class="when">2026 cycle (290 posts) closed July 2026, exams Oct 2026. Next cycle expected 2027</td><td><span class="chip c-watch">Watch - next cycle</span>  <span class="chip c-watch js-verdict" style="display:none"></span></td></tr>
+<tr data-id="deputy-collector-commercial-tax-officer-group-i-group-ii" data-close="" data-max="42" data-relax="all5" data-ref="2027-07-01" data-exp="0"><td class="role">Deputy Collector, Commercial Tax Officer, Group-I / Group-II<small>APPSC and TGPSC</small></td><td class="age">42 years</td><td><span class="money">Level 10 - 11 (Rs 56,100 - 67,700 basic)</span><br><span class="when">approx Rs 90,000 - 1,15,000 gross</span></td><td class="when">None</td><td class="when">APPSC Group-II 37/2026 (686 posts) closed 30 Nov 2026. Group-I and Group-II next cycles expected 2027</td><td><span class="chip c-watch">Watch - next cycle</span>  <span class="chip c-watch js-verdict" style="display:none"></span></td></tr>
+<tr data-id="civil-services-2027-ias-ips-irs-ifs" data-close="" data-max="32" data-relax="std" data-ref="2027-08-01" data-exp="0"><td class="role">Civil Services 2027 (IAS / IPS / IRS / IFS)<small>Union Public Service Commission</small></td><td class="age">32 years</td><td><span class="money">Level 10 onwards (Rs 56,100 basic plus allowances)</span><br><span class="when">approx Rs 95,000 - 1,15,000 gross at entry</span></td><td class="when">None</td><td class="when">Notification 13 Jan 2027, apply by 2 Feb 2027. Age limit 32 as on 1 Aug 2027, so you must be born on or after 2 Aug 1995</td><td><span class="chip c-watch">One attempt - verify your date of birth</span>  <span class="chip c-watch js-verdict" style="display:none"></span></td></tr>
+<tr data-id="executive-e3-grade-deputy-manager" data-close="2026-12-19" data-max="32" data-relax="std" data-ref="2026-11-01" data-exp="3"><td class="role">Executive, E3 grade (Deputy Manager)<small>NLC India Limited, Advt 11/2026</small></td><td class="age">32 years</td><td><span class="money">Rs 60,000 - 1,80,000 (CTC about Rs 17.4 lakh a year)</span><br><span class="when">approx Rs 1,45,000 CTC</span></td><td class="when">3 years</td><td class="when">OPEN NOW - 145 posts across 25 posts from E2 to E7. Registration closes 19 Dec 2026, final submission 22 Dec 2026</td><td><span class="chip c-open">Open now - check the post-wise discipline and experience</span> <span class="chip c-exp js-days" id="days-executive-e3-grade-deputy-manager" data-close="2026-12-19">Closes in 13 days</span> <span class="chip c-watch js-verdict" style="display:none"></span></td></tr>
+<tr data-id="senior-engineer-mechanical-e-2-fixed-tenure" data-close="" data-max="33" data-relax="std" data-ref="2026-09-01" data-exp="1"><td class="role">Senior Engineer (Mechanical), E-2, fixed tenure<small>Solar Energy Corporation of India (SECI)</small></td><td class="age">33 years</td><td><span class="money">Rs 9.9 - 11.7 lakh a year</span><br><span class="when">approx Rs 83,000 - 97,000</span></td><td class="when">1 year</td><td class="when">2026 round closed Aug-Sep 2026. Recurs roughly yearly and takes 1 year of post-qualification experience</td><td><span class="chip c-watch">Watch - recurs</span>  <span class="chip c-watch js-verdict" style="display:none"></span></td></tr>
+<tr data-id="senior-engineer-e-iii-fixed-tenure-mechanical" data-close="" data-max="35" data-relax="std" data-ref="2026-06-01" data-exp="4"><td class="role">Senior Engineer E-III, fixed tenure (Mechanical)<small>Bharat Electronics Limited (BEL)</small></td><td class="age">35 years</td><td><span class="money">Rs 50,000 - 1,60,000</span><br><span class="when">approx Rs 1,20,000 CTC</span></td><td class="when">4 years</td><td class="when">Unit-wise adverts through the year (Panchkula, Ghaziabad, Bengaluru, Hyderabad). Needs 4 years of post-qualification experience</td><td><span class="chip c-watch">Watch - rolling</span>  <span class="chip c-watch js-verdict" style="display:none"></span></td></tr>
+<tr data-id="engineer-contracts-and-materials-e-2" data-close="" data-max="32" data-relax="std" data-ref="2026-05-25" data-exp="4"><td class="role">Engineer (Contracts and Materials), E-2<small>NTPC Limited</small></td><td class="age">32 years</td><td><span class="money">Rs 50,000 - 1,60,000 IDA</span><br><span class="when">approx Rs 1,20,000 CTC</span></td><td class="when">4 years</td><td class="when">Advt 06B/26 closed May 2026. Needs 4 years of executive experience, 2 of them in contracts or procurement</td><td><span class="chip c-watch">Watch - recurs</span>  <span class="chip c-watch js-verdict" style="display:none"></span></td></tr>
+<tr data-id="technical-officer-experienced-engineer" data-close="" data-max="34" data-relax="std" data-ref="2026-04-01" data-exp="3"><td class="role">Technical Officer / experienced engineer<small>BPCL</small></td><td class="age">34 years</td><td><span class="money">E-grade IDA scale</span><br><span class="when">approx Rs 1,00,000 - 1,30,000</span></td><td class="when">3 years</td><td class="when">2026 experienced-professionals round closed. Recurs through the year</td><td><span class="chip c-watch">Watch - recurs</span>  <span class="chip c-watch js-verdict" style="display:none"></span></td></tr>
+<tr data-id="junior-engineer-mechanical-level-6" data-close="" data-max="33" data-relax="std" data-ref="2027-01-01" data-exp="0"><td class="role">Junior Engineer (Mechanical), Level 6<small>Railway Recruitment Boards, CEN 04/2026</small></td><td class="age">33 years</td><td><span class="money">Level 6, Rs 35,400 basic</span><br><span class="when">approx Rs 55,000 - 65,000 gross</span></td><td class="when">None</td><td class="when">CEN 04/2026 (3,993 posts, later revised to 4,487) closed Sept 2026, CBT dates running now. Next CEN expected 2027-28</td><td><span class="chip c-watch">Watch - next cycle. Pay is below your target</span>  <span class="chip c-watch js-verdict" style="display:none"></span></td></tr>
+<tr data-id="trainee-engineer-mechanical-e-2" data-close="2026-12-26" data-max="30" data-relax="std" data-ref="2026-12-26" data-exp="0"><td class="role">Trainee Engineer (Mechanical), E-2<small>NHPC Limited</small></td><td class="age">30 years</td><td><span class="money">Rs 50,000 - 1,60,000 IDA</span><br><span class="when">approx Rs 1,20,000 CTC</span></td><td class="when">None</td><td class="when">205 posts (53 mechanical) open until 26 Dec 2026, but the age cap is 30 on 26 Dec 2026</td><td><span class="chip c-shut">Closed to you on age</span> <span class="chip c-exp js-days" id="days-trainee-engineer-mechanical-e-2" data-close="2026-12-26">Closes in 20 days</span> <span class="chip c-watch js-verdict" style="display:none"></span></td></tr>
+<tr data-id="engineer-trainee-mechanical" data-close="2026-12-28" data-max="27" data-relax="std" data-ref="2026-11-01" data-exp="0"><td class="role">Engineer Trainee (Mechanical)<small>BHEL</small></td><td class="age">27 years</td><td><span class="money">E-1 / E-2 IDA scale</span><br><span class="when">approx Rs 85,000 - 1,00,000</span></td><td class="when">None</td><td class="when">200 posts (80 mechanical) open until 28 Dec 2026. Cap is 27 years, or 29 for a two-year full-time postgraduate degree, so an MTech gets you to 29 and no further</td><td><span class="chip c-shut">Closed to you on age</span> <span class="chip c-exp js-days" id="days-engineer-trainee-mechanical" data-close="2026-12-28">Closes in 22 days</span> <span class="chip c-watch js-verdict" style="display:none"></span></td></tr>
+<tr data-id="mechanical-engineer-epc-o-and-m-contractor" data-close="" data-max="99" data-relax="none" data-ref="2027-01-01" data-exp="3"><td class="role">Mechanical engineer, EPC / O and M contractor<small>Gulf EPC and operator contractors (Saudi Arabia, UAE, Qatar, Oman)</small></td><td class="age">No statutory cap</td><td><span class="money">Tax-free salary in local currency</span><br><span class="when">approx Rs 1.5 - 2.5 lakh equivalent at 3-5 years experience</span></td><td class="when">3 years</td><td class="when">Rolling. Not a government route - this replaces the PSU goal rather than adding to it</td><td><span class="chip c-alt">Alternative, not a PSU lane</span>  <span class="chip c-watch js-verdict" style="display:none"></span></td></tr>
 </tbody>
 </table>
+
+
+<h2><span class="kicker">What to lock in</span>Two prep targets and one fallback</h2>
+<p class="lede">You have roughly a year before the next cycle of either real target, and neither of them asks how old you are. That is the point: pick routes where <b>preparation decides the result</b>, and let the ones that closed on age go.</p>
+
+<div class="tracks">
+  <div class="track">
+    <span class="rank">Primary track</span>
+    <h4>APPSC / TGPSC Assistant Executive Engineer</h4>
+    <p>The only lane that is both prep-based and pays your target. A written exam on the engineering syllabus you already hold, no GATE score needed, and 503 posts in the 2026 Andhra round alone, including 21 AEE (Mechanical) in Water Resources.</p>
+    <dl>
+      <dt>Eligible until</dt><dd>49 &mdash; the 44 cap plus 5 years that AP and Telangana give EWS</dd>
+      <dt>Next window</dt><dd>2027 cycle, about a year out</dd>
+      <dt>Pay</dt><dd>Rs 57,100 - 1,47,760, about Rs 85,000 - 1,00,000 gross</dd>
+      <dt>Prep</dt><dd>Engineering subject paper, general studies, one descriptive paper</dd>
+    </dl>
+  </div>
+
+  <div class="track">
+    <span class="rank">Second shot</span>
+    <h4>UPSC Civil Services, 2027 and 2028</h4>
+    <p>Born 2 October 1995 you sit inside the 32-year ceiling on 1 August 2027 and again on 1 August 2028. Prelims 2027 is on 23 May, five months away and too tight for a first serious attempt; 2028 is the one to aim at, with 2027 as a live rehearsal you get for free.</p>
+    <dl>
+      <dt>Attempts left</dt><dd>Two, then age-barred from 2029</dd>
+      <dt>Your age on 1 Aug 2028</dt><dd>32, against a cap of 32</dd>
+      <dt>Pay at entry</dt><dd>Level 10 onwards, about Rs 95,000 - 1,15,000 gross</dd>
+      <dt>Prep</dt><dd>About 17 months to Prelims 2028 if you start now</dd>
+    </dl>
+  </div>
+
+  <div class="track">
+    <span class="rank">Fallback</span>
+    <h4>RRB Junior Engineer, plus the PSU lateral lane</h4>
+    <p>Junior Engineer is a Level 6 post at roughly Rs 55,000 - 65,000, below your target, but it is prep-based and you stay eligible until 33. Running alongside it, every extra year of experience opens more of the E-2 to E-3 lateral lane, which is where the Rs 1.2 to 1.7 lakh posts actually sit.</p>
+    <dl>
+      <dt>RRB JE cap</dt><dd>33, so two or three more cycles</dd>
+      <dt>PSU lateral caps</dt><dd>32 to 36, experience-gated rather than exam-gated</dd>
+      <dt>Experience needed</dt><dd>3 to 4 years for E-3</dd>
+      <dt>Prep</dt><dd>Diploma-level mechanical plus reasoning and maths</dd>
+    </dl>
+  </div>
+</div>
+
+<div class="warn">
+  <b>What is not a track</b>
+  Engineering services, ISRO, BHEL, NTPC, NHPC, GAIL and SSC Junior Engineer. EWS buys 10 percent of the vacancies and <b>zero years</b> in central recruitment, so every one of those ceilings stays exactly where it was: 30, 28, 27, 27, 30, 26 and 30. Preparing for them is preparing for a form you cannot submit.
+</div>
 
 <h2><span class="kicker">The calendar</span>The next twelve months, in order</h2>
 <ul class="tl">
@@ -262,8 +321,8 @@ ol.steps b{display:block;color:var(--text);font-size:14px;margin-bottom:3px}
 </ol>
 
 <div class="warn">
-  <b>Two assumptions to check before you rely on any of this</b>
-  Open category is assumed from "OC", so no age relaxation is applied anywhere. If you hold an OBC (non-creamy layer), SC or ST certificate the picture changes a great deal: engineering services reopens at 33 or 35, ISRO at 31 or 33, BHEL at 30 or 32, and SSC Junior Engineer at 33 or 35. Second, your exact date of birth decides the Civil Services lane, because the cap is 32 as on 1 August 2027, which means born on or after 2 August 1995. Fix both of those, then work down the list.
+  <b>Your profile, applied</b>
+  Born 2 October 1995, EWS, one to three years of experience, so you are 31 today. Two things follow. First, EWS is a reservation category and not an age relaxation: in central recruitment it adds 10 percent of vacancies and no years, so the engineering services cap stays 30, ISRO 28 and BHEL 27. In Andhra Pradesh and Telangana the state rules do give EWS the same five years as BCs, which lifts the AEE ceiling from 44 to 49. Second, your date of birth puts you inside the Civil Services ceiling for the 2027 and 2028 cycles and outside it from 2029, so you have exactly two attempts and should treat them as two, not as six.
 </div>
 
 <div class="foot">
@@ -275,8 +334,11 @@ ol.steps b{display:block;color:var(--text);font-size:14px;margin-bottom:3px}
 </div>
 <script>
 (function () {
-  var relaxStd = { OC: 0, OBC: 3, SC: 5, ST: 5 };
-  var relaxAll5 = { OC: 0, OBC: 5, SC: 5, ST: 5 };
+  // EWS is a reservation category, not an age relaxation: zero years in
+  // central recruitment, but the AP and Telangana state rules give it the
+  // same five years as BCs.
+  var relaxStd = { OC: 0, EWS: 0, OBC: 3, SC: 5, ST: 5 };
+  var relaxAll5 = { OC: 0, EWS: 5, OBC: 5, SC: 5, ST: 5 };
 
   function ageOn(dob, ref) {
     var a = ref.getUTCFullYear() - dob.getUTCFullYear();

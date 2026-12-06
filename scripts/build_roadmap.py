@@ -224,6 +224,18 @@ ACTIONS = [
 ]
 
 
+# Hard closing dates for the windows that carry one. Empty means no single date.
+CLOSE_BY_ROLE = {
+    "Executive, E3 grade (Deputy Manager)": "2026-12-19",
+    "Trainee Engineer (Mechanical), E-2": "2026-12-26",
+    "Engineer Trainee (Mechanical)": "2026-12-28",
+}
+
+
+def slug(text):
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+
+
 def esc(text):
     return (str(text).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;"))
 
@@ -283,6 +295,17 @@ tr.dimmed td{opacity:.45}
   background:var(--surface);border:2px solid var(--teal)}
 .tl b{display:block;color:var(--text);font-family:'IBM Plex Mono',monospace;font-size:12px;
   letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}
+.tracks{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-bottom:16px}
+.track{border:1px solid var(--border);border-radius:13px;background:var(--surface);padding:16px 18px}
+.track .rank{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--faint);display:block;margin-bottom:6px}
+.track h4{font-size:15px;margin-bottom:7px;line-height:1.35}
+.track p{font-size:13px;line-height:1.62;color:var(--dim)}
+.track dl{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;margin-top:11px;
+  font-size:12.5px;border-top:1px dashed var(--border);padding-top:11px}
+.track dt{color:var(--faint);font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.05em;
+  text-transform:uppercase;padding-top:3px;white-space:nowrap}
+.track dd{color:var(--text);margin:0;line-height:1.5}
 ol.steps{counter-reset:s;list-style:none;display:grid;gap:12px}
 ol.steps li{counter-increment:s;border:1px solid var(--border);border-radius:11px;background:var(--surface);
   padding:14px 16px 14px 52px;position:relative;font-size:13.5px;line-height:1.6;color:var(--dim)}
@@ -320,23 +343,25 @@ def build_html(style):
     rows = []
     for r in ROLES:
         cap = f'{r["max_age"]} years' if r["max_age"] < 90 else "No statutory cap"
+        close = CLOSE_BY_ROLE.get(r["role"], "")
+        days = ('<span class="chip c-watch js-days" id="days-%s" data-close="%s"></span>' % (slug(r["role"]), close)) if close else ""
         rows.append(
-            '<tr data-max="%d" data-relax="%s" data-ref="%s" data-exp="%d">'
+            '<tr data-id="%s" data-close="%s" data-max="%d" data-relax="%s" data-ref="%s" data-exp="%d">'
             '<td class="role">%s<small>%s</small></td>'
             '<td class="age">%s</td>'
             '<td><span class="money">%s</span><br><span class="when">%s</span></td>'
             '<td class="when">%s</td>'
             '<td class="when">%s</td>'
-            '<td><span class="chip %s">%s</span> <span class="chip c-watch js-verdict" style="display:none"></span></td>'
+            '<td><span class="chip %s">%s</span> %s <span class="chip c-watch js-verdict" style="display:none"></span></td>'
             "</tr>"
             % (
-                r["max_age"], r["relax"], r["ref"], r["exp"],
+                slug(r["role"]), close, r["max_age"], r["relax"], r["ref"], r["exp"],
                 esc(r["role"]), esc(r["org"]),
                 cap,
                 esc(r["pay"]), esc(r["monthly"]),
                 ("%d year%s" % (r["exp"], "" if r["exp"] == 1 else "s")) if r["exp"] else "None",
                 esc(r["window"]),
-                verdict_class(r["status"]), esc(r["status"]),
+                verdict_class(r["status"]), esc(r["status"]), days,
             )
         )
 
@@ -373,20 +398,20 @@ def build_html(style):
 <header class="hero">
   <div>
     <h1>Mechanical MTech &rarr; Rs 1 lakh a month</h1>
-    <div class="sub">A shortlist built for one profile: 31 years old, MTech in Mechanical Engineering, 1 to 3 years of post-qualification experience, open category, target about Rs 1 lakh a month on the government or PSU route, India or abroad. Every age limit below is the number the notice itself prints, with the date it reckons age on.</div>
-    <div class="meta">Compiled 6 December 2026 &middot; 13 lanes &middot; 16 age ceilings checked</div>
+    <div class="sub">A shortlist built for one profile: 31 years old, MTech in Mechanical Engineering, 1 to 3 years of post-qualification experience, EWS, target about Rs 1 lakh a month on the government or PSU route. Every age limit below is the number the notice itself prints, with the date it reckons age on.</div>
+    <div class="meta">Built for: born 2 October 1995 &middot; EWS &middot; MTech Mechanical &middot; 1 to 3 years experience &middot; 13 lanes, 16 age ceilings checked &middot; statuses refreshed <span id="refreshed">6 Dec 2026</span></div>
   </div>
   <div class="statline">
-    <div class="stat"><b>1</b><span>Open today</span></div>
-    <div class="stat"><b>7</b><span>Next 12 months</span></div>
+    <div class="stat"><b id="stat-open">1</b><span>Open today</span></div>
+    <div class="stat"><b>2</b><span>Civil Services attempts</span></div>
   </div>
 </header>
 
 <h2><span class="kicker">The finding</span>The age wall is the whole story</h2>
-<p class="lede">The pay target is not the hard part. At 31 in the open category, almost every <b>entry-level</b> engineering job in the central government and the PSUs has already closed on age: engineering services caps at 30, ISRO at 28, BHEL at 27, NTPC at 27, GAIL at 26, NHPC at 30, SSC Junior Engineer at 30. An MTech adds two years to BHEL and nothing anywhere else. What stays open is the set of routes with higher ceilings, and those are the ones worth your next twelve months.</p>
+<p class="lede">The pay target is not the hard part. At 31 with EWS, almost every <b>entry-level</b> engineering job in the central government and the PSUs has already closed on age: engineering services caps at 30, ISRO at 28, BHEL at 27, NTPC at 27, GAIL at 26, NHPC at 30, SSC Junior Engineer at 30. An MTech adds two years to BHEL and nothing anywhere else. What stays open is the set of routes with higher ceilings, and those are the ones worth your next twelve months.</p>
 
 <table>
-<thead><tr><th>Route</th><th>Age cap (open category)</th><th>Where that leaves you at 31</th></tr></thead>
+<thead><tr><th>Route</th><th>Age cap (OC / EWS)</th><th>Where that leaves you at 31</th></tr></thead>
 <tbody>
 __WALL__
 </tbody>
@@ -408,12 +433,13 @@ __PAY__
   <div class="controls">
     <div class="field">
       <label for="dob">Date of birth</label>
-      <input type="date" id="dob" min="1980-01-01" max="2008-01-01">
+      <input type="date" id="dob" value="1995-10-02" min="1980-01-01" max="2008-01-01">
     </div>
     <div class="field">
       <label for="cat">Category</label>
       <select id="cat">
         <option value="OC">OC / general</option>
+        <option value="EWS" selected>EWS</option>
         <option value="OBC">OBC (non-creamy layer)</option>
         <option value="SC">SC</option>
         <option value="ST">ST</option>
@@ -441,6 +467,53 @@ __ROWS__
 </tbody>
 </table>
 
+
+<h2><span class="kicker">What to lock in</span>Two prep targets and one fallback</h2>
+<p class="lede">You have roughly a year before the next cycle of either real target, and neither of them asks how old you are. That is the point: pick routes where <b>preparation decides the result</b>, and let the ones that closed on age go.</p>
+
+<div class="tracks">
+  <div class="track">
+    <span class="rank">Primary track</span>
+    <h4>APPSC / TGPSC Assistant Executive Engineer</h4>
+    <p>The only lane that is both prep-based and pays your target. A written exam on the engineering syllabus you already hold, no GATE score needed, and 503 posts in the 2026 Andhra round alone, including 21 AEE (Mechanical) in Water Resources.</p>
+    <dl>
+      <dt>Eligible until</dt><dd>49 &mdash; the 44 cap plus 5 years that AP and Telangana give EWS</dd>
+      <dt>Next window</dt><dd>2027 cycle, about a year out</dd>
+      <dt>Pay</dt><dd>Rs 57,100 - 1,47,760, about Rs 85,000 - 1,00,000 gross</dd>
+      <dt>Prep</dt><dd>Engineering subject paper, general studies, one descriptive paper</dd>
+    </dl>
+  </div>
+
+  <div class="track">
+    <span class="rank">Second shot</span>
+    <h4>UPSC Civil Services, 2027 and 2028</h4>
+    <p>Born 2 October 1995 you sit inside the 32-year ceiling on 1 August 2027 and again on 1 August 2028. Prelims 2027 is on 23 May, five months away and too tight for a first serious attempt; 2028 is the one to aim at, with 2027 as a live rehearsal you get for free.</p>
+    <dl>
+      <dt>Attempts left</dt><dd>Two, then age-barred from 2029</dd>
+      <dt>Your age on 1 Aug 2028</dt><dd>32, against a cap of 32</dd>
+      <dt>Pay at entry</dt><dd>Level 10 onwards, about Rs 95,000 - 1,15,000 gross</dd>
+      <dt>Prep</dt><dd>About 17 months to Prelims 2028 if you start now</dd>
+    </dl>
+  </div>
+
+  <div class="track">
+    <span class="rank">Fallback</span>
+    <h4>RRB Junior Engineer, plus the PSU lateral lane</h4>
+    <p>Junior Engineer is a Level 6 post at roughly Rs 55,000 - 65,000, below your target, but it is prep-based and you stay eligible until 33. Running alongside it, every extra year of experience opens more of the E-2 to E-3 lateral lane, which is where the Rs 1.2 to 1.7 lakh posts actually sit.</p>
+    <dl>
+      <dt>RRB JE cap</dt><dd>33, so two or three more cycles</dd>
+      <dt>PSU lateral caps</dt><dd>32 to 36, experience-gated rather than exam-gated</dd>
+      <dt>Experience needed</dt><dd>3 to 4 years for E-3</dd>
+      <dt>Prep</dt><dd>Diploma-level mechanical plus reasoning and maths</dd>
+    </dl>
+  </div>
+</div>
+
+<div class="warn">
+  <b>What is not a track</b>
+  Engineering services, ISRO, BHEL, NTPC, NHPC, GAIL and SSC Junior Engineer. EWS buys 10 percent of the vacancies and <b>zero years</b> in central recruitment, so every one of those ceilings stays exactly where it was: 30, 28, 27, 27, 30, 26 and 30. Preparing for them is preparing for a form you cannot submit.
+</div>
+
 <h2><span class="kicker">The calendar</span>The next twelve months, in order</h2>
 <ul class="tl">
 __CAL__
@@ -452,8 +525,8 @@ __STEPS__
 </ol>
 
 <div class="warn">
-  <b>Two assumptions to check before you rely on any of this</b>
-  Open category is assumed from "OC", so no age relaxation is applied anywhere. If you hold an OBC (non-creamy layer), SC or ST certificate the picture changes a great deal: engineering services reopens at 33 or 35, ISRO at 31 or 33, BHEL at 30 or 32, and SSC Junior Engineer at 33 or 35. Second, your exact date of birth decides the Civil Services lane, because the cap is 32 as on 1 August 2027, which means born on or after 2 August 1995. Fix both of those, then work down the list.
+  <b>Your profile, applied</b>
+  Born 2 October 1995, EWS, one to three years of experience, so you are 31 today. Two things follow. First, EWS is a reservation category and not an age relaxation: in central recruitment it adds 10 percent of vacancies and no years, so the engineering services cap stays 30, ISRO 28 and BHEL 27. In Andhra Pradesh and Telangana the state rules do give EWS the same five years as BCs, which lifts the AEE ceiling from 44 to 49. Second, your date of birth puts you inside the Civil Services ceiling for the 2027 and 2028 cycles and outside it from 2029, so you have exactly two attempts and should treat them as two, not as six.
 </div>
 
 <div class="foot">
@@ -465,8 +538,11 @@ __STEPS__
 </div>
 <script>
 (function () {
-  var relaxStd = { OC: 0, OBC: 3, SC: 5, ST: 5 };
-  var relaxAll5 = { OC: 0, OBC: 5, SC: 5, ST: 5 };
+  // EWS is a reservation category, not an age relaxation: zero years in
+  // central recruitment, but the AP and Telangana state rules give it the
+  // same five years as BCs.
+  var relaxStd = { OC: 0, EWS: 0, OBC: 3, SC: 5, ST: 5 };
+  var relaxAll5 = { OC: 0, EWS: 5, OBC: 5, SC: 5, ST: 5 };
 
   function ageOn(dob, ref) {
     var a = ref.getUTCFullYear() - dob.getUTCFullYear();
@@ -553,7 +629,7 @@ def write_csv():
     path = os.path.join(OUT_DIR, "career-shortlist.csv")
     cols = ["lane", "role", "organisation", "route", "age_limit_open_category",
             "age_relaxation", "age_reference_date", "pay_scale", "approx_monthly",
-            "experience_years", "next_window", "status", "source"]
+            "experience_years", "next_window", "close_date", "status", "source"]
     with open(path, "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
         w.writerow(cols)
@@ -563,7 +639,8 @@ def write_csv():
                 "No cap" if r["max_age"] >= 90 else r["max_age"],
                 "OBC +3, SC/ST +5" if r["relax"] == "std" else
                 ("every reserved category +5" if r["relax"] == "all5" else "none"),
-                r["ref"], r["pay"], r["monthly"], r["exp"], r["window"], r["status"], r["source"],
+                r["ref"], r["pay"], r["monthly"], r["exp"], r["window"],
+                CLOSE_BY_ROLE.get(r["role"], ""), r["status"], r["source"],
             ])
     return path
 

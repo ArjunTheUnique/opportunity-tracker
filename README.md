@@ -113,12 +113,13 @@ For each level completed — Class 10, Intermediate, ITI, Diploma, any Degree, B
 
 ### 8. `personal-roadmap/` — one profile, worked through
 
-A shortlist built for a single profile: 31 years old, MTech in Mechanical Engineering, 1 to 3 years of post-qualification experience, open category, target about Rs 1 lakh a month on the government or PSU route.
+A shortlist built for a single profile: born 2 October 1995 (31 today), EWS, MTech in Mechanical Engineering, 1 to 3 years of post-qualification experience, target about Rs 1 lakh a month on the government or PSU route.
 
 - **`Mechanical_Career_Roadmap.html`** — 13 lanes, each carrying the age limit the notice itself prints and the date it reckons age on, the pay level behind each figure, the experience each post asks for and the next expected window. Enter your date of birth, category and experience and every row is re-tested on that notice's own cut-off date.
 - **`career-shortlist.csv`** — the same 13 lanes as data, with the official portal for each.
-- **The finding** — at 31 in the open category the entry-level central pipeline has closed on age (ESE 30, ISRO 28, BHEL 27 or 29, NTPC 27, GAIL 26, NHPC 30, SSC JE 30). What remains open is state PSC engineering posts (44), Civil Services (32, one cycle), RRB JE (33) and the PSU experienced and lateral grades (32 to 36).
-- Built by `scripts/build_roadmap.py`.
+- **The finding** — EWS is a reservation category, not an age relaxation: it adds 10 percent of vacancies and no years in central recruitment, so the entry-level pipeline stays shut (ESE 30, ISRO 28, BHEL 27 or 29, NTPC 27, GAIL 26, NHPC 30, SSC JE 30). What stays open is state PSC engineering posts at 44, which becomes 49 with the five years AP and Telangana give EWS; Civil Services at 32 for the 2027 and 2028 cycles only; RRB JE at 33; and the PSU experienced and lateral grades at 32 to 36.
+- **Two prep targets** — APPSC / TGPSC Assistant Executive Engineer (prep-based, eligible until 49, about a year to the next cycle) and Civil Services 2028 (the second and last attempt the date of birth allows). RRB JE is the fallback.
+- Built by `scripts/build_roadmap.py`; kept current by `scripts/sync_roadmap.py`, which runs in the twice-weekly sweep, recomputes every days-left badge, flips a lane to Closed once its date passes, and recounts the open-window counter.
 
 ## Automatic refresh
 
