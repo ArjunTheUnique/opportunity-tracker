@@ -2,9 +2,9 @@
 
 Scholarships, fellowships, internships, government notifications, live exam notifications, career-magazine coverage and study pathways for students and job-seekers in India, with a strong **Andhra Pradesh** focus.
 
-Everything here is compiled from official portals and published coverage, then organised into seven datasets. Each dataset comes as an **Excel workbook** (filterable), a **CSV** (reusable anywhere) and an **interactive HTML page** — and every HTML page now includes a **personal eligibility check**.
+Everything here is compiled from official portals and published coverage, then organised into eight datasets. Each dataset comes as an **Excel workbook** (filterable), a **CSV** (reusable anywhere) and an **interactive HTML page** — and every HTML page now includes a **personal eligibility check**.
 
-Last updated: **3 December 2026**.
+Last updated: **6 December 2026**.
 
 ---
 
@@ -24,6 +24,7 @@ Everything here is published as a browsable site — no download needed:
 | Career magazine content extraction | [/career-magazines/Career_Magazine_Finder.html](https://arjuntheunique.github.io/opportunity-tracker/career-magazines/Career_Magazine_Finder.html) |
 | Live AP state & central exam notifications | [/live-exam-notifications/Live_Exam_Notifications.html](https://arjuntheunique.github.io/opportunity-tracker/live-exam-notifications/Live_Exam_Notifications.html) |
 | Study pathways by level | [/study-pathways/Study_Pathways_Finder.html](https://arjuntheunique.github.io/opportunity-tracker/study-pathways/Study_Pathways_Finder.html) |
+| Personal shortlist — Mechanical MTech, Rs 1 lakh a month | [/personal-roadmap/Mechanical_Career_Roadmap.html](https://arjuntheunique.github.io/opportunity-tracker/personal-roadmap/Mechanical_Career_Roadmap.html) |
 
 ---
 
@@ -109,6 +110,15 @@ For each level completed — Class 10, Intermediate, ITI, Diploma, any Degree, B
 `Study_Pathways_By_Level.xlsx` · `study-pathways.csv` · `Study_Pathways_Finder.html` (114 pathways)
 
 ---
+
+### 8. `personal-roadmap/` — one profile, worked through
+
+A shortlist built for a single profile: 31 years old, MTech in Mechanical Engineering, 1 to 3 years of post-qualification experience, open category, target about Rs 1 lakh a month on the government or PSU route.
+
+- **`Mechanical_Career_Roadmap.html`** — 13 lanes, each carrying the age limit the notice itself prints and the date it reckons age on, the pay level behind each figure, the experience each post asks for and the next expected window. Enter your date of birth, category and experience and every row is re-tested on that notice's own cut-off date.
+- **`career-shortlist.csv`** — the same 13 lanes as data, with the official portal for each.
+- **The finding** — at 31 in the open category the entry-level central pipeline has closed on age (ESE 30, ISRO 28, BHEL 27 or 29, NTPC 27, GAIL 26, NHPC 30, SSC JE 30). What remains open is state PSC engineering posts (44), Civil Services (32, one cycle), RRB JE (33) and the PSU experienced and lateral grades (32 to 36).
+- Built by `scripts/build_roadmap.py`.
 
 ## Automatic refresh
 

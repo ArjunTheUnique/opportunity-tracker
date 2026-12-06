@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mechanical MTech - Rs 1 lakh a month shortlist - Opportunity Tracker</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f2ec; --surface:#ffffff; --surface2:#faf8f4;
+  --border:rgba(28,43,51,.12); --border-strong:rgba(28,43,51,.2);
+  --text:#1c2b33; --dim:#5b6b74; --faint:#8a979e;
+  --teal:#087f9e; --teal-bg:rgba(8,127,158,.09);
+  --green:#1a7f4b; --green-bg:rgba(26,127,75,.1);
+  --amber:#a05f03; --amber-bg:rgba(160,95,3,.1);
+  --blue:#1d5d8c; --blue-bg:rgba(29,93,140,.1);
+  --red:#a13434; --red-bg:rgba(161,52,52,.1);
+  --plum:#7a3b5e; --plum-bg:rgba(122,59,94,.1);
+  --moss:#4a5d40; --moss-bg:rgba(74,93,64,.1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'IBM Plex Sans',Segoe UI,sans-serif;background:var(--bg);color:var(--text);
+  background-image:radial-gradient(rgba(28,43,51,.045) 1px,transparent 1px);background-size:22px 22px;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 80px}
+header.hero{border:1px solid var(--border);border-radius:14px;background:var(--surface);
+  padding:26px 28px;display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;justify-content:space-between}
+.hero h1{font-size:26px;font-weight:700;letter-spacing:-.3px;line-height:1.2}
+.hero .sub{color:var(--dim);font-size:13.5px;margin-top:6px;max-width:700px;line-height:1.5}
+.hero .meta{font-size:12px;color:var(--faint);margin-top:8px;font-family:'IBM Plex Mono',monospace}
+.statline{display:flex;gap:10px;flex-wrap:wrap}
+.stat{border:1px solid var(--border);border-radius:10px;padding:10px 16px;background:var(--surface2)}
+.stat b{display:block;font-size:22px;font-family:'IBM Plex Mono',monospace;font-weight:600}
+.stat span{font-size:11px;color:var(--dim);letter-spacing:.4px;text-transform:uppercase}
+h2{font-size:15px;font-weight:700;letter-spacing:.2px;margin:30px 0 12px;display:flex;align-items:center;gap:9px}
+h2::before{content:'';width:4px;height:16px;border-radius:2px;background:var(--teal)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.card{border:1px solid var(--border);border-radius:14px;background:var(--surface);padding:18px 20px;
+  display:flex;flex-direction:column;gap:9px;transition:border-color .15s,box-shadow .15s;text-decoration:none;color:inherit}
+.card:hover{border-color:var(--teal);box-shadow:0 6px 22px rgba(28,43,51,.08)}
+.card .tag{font-family:'IBM Plex Mono',monospace;font-size:10.5px;font-weight:600;letter-spacing:.6px;
+  text-transform:uppercase;padding:3px 9px;border-radius:999px;align-self:flex-start}
+.card h3{font-size:16px;font-weight:600;line-height:1.3}
+.card p{font-size:12.8px;color:var(--dim);line-height:1.55}
+.card .nums{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--faint);margin-top:auto;padding-top:6px}
+.card .go{font-size:12.5px;font-weight:600;color:var(--teal)}
+.t-sch{background:var(--green-bg);color:var(--green)}
+.t-int{background:var(--blue-bg);color:var(--blue)}
+.t-gov{background:var(--amber-bg);color:var(--amber)}
+.t-mag{background:var(--plum-bg);color:var(--plum)}
+.t-live{background:var(--red-bg);color:var(--red)}
+.t-study{background:var(--moss-bg);color:var(--moss)}
+.t-fel{background:rgba(29,93,140,.1);color:var(--blue)}
+.t-cyc{background:var(--teal);color:#fff;opacity:.9}
+.t-con{background:var(--red-bg);color:var(--red)}
+.chg{border:1px solid var(--border-strong);border-radius:14px;background:var(--surface);padding:18px 22px}
+.chg .date{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--teal);font-weight:600;
+  letter-spacing:.5px;text-transform:uppercase;margin-bottom:10px}
+.chg ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+.chg li{font-size:13px;color:var(--dim);line-height:1.55;padding-left:16px;position:relative}
+.chg li::before{content:'';position:absolute;left:0;top:7px;width:6px;height:6px;border-radius:50%;background:var(--teal)}
+.chg li b{color:var(--text);font-weight:600}
+.note{font-size:12px;color:var(--faint);line-height:1.6;margin-top:22px;border-top:1px solid var(--border);padding-top:16px}
+.note a{color:var(--teal)}
+.csvrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.csvrow a{font-family:'IBM Plex Mono',monospace;font-size:11.5px;border:1px solid var(--border-strong);
+  border-radius:7px;padding:5px 11px;text-decoration:none;color:var(--dim);background:var(--surface2)}
+.csvrow a:hover{border-color:var(--teal);color:var(--teal)}
+@media(max-width:640px){.hero{padding:20px}.wrap{padding:18px 14px 60px}.hero h1{font-size:21px}}
+
+.wrap{max-width:1180px}
+h2{margin:34px 0 14px;font-size:19px;letter-spacing:-.01em}
+h2 .kicker{display:block;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--faint);margin-bottom:6px;font-weight:500}
+.lede{max-width:78ch;color:var(--dim);font-size:14.5px;line-height:1.65;margin-bottom:16px}
+.lede b{color:var(--text)}
+.panel{border:1px solid var(--border);border-radius:14px;background:var(--surface);padding:18px 20px;margin-bottom:18px}
+.panel h3{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);
+  font-family:'IBM Plex Mono',monospace;font-weight:500;margin-bottom:14px}
+.controls{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);font-weight:600}
+.field input,.field select{font-family:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--border-strong);
+  border-radius:8px;background:var(--surface2);color:var(--text);min-width:150px}
+.field input:focus,.field select:focus{outline:2px solid var(--teal-bg);border-color:var(--teal)}
+.readout{margin-top:14px;font-size:13.5px;color:var(--dim);border-top:1px dashed var(--border);padding-top:12px}
+.readout b{color:var(--text)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--surface);
+  border:1px solid var(--border);border-radius:12px;overflow:hidden}
+thead th{text-align:left;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--dim);background:var(--surface2);padding:10px 12px;
+  border-bottom:1px solid var(--border-strong);font-weight:600;white-space:nowrap}
+tbody td{padding:11px 12px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.5}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:var(--surface2)}
+td.role{font-weight:600}
+td.role small{display:block;font-weight:400;color:var(--dim);font-size:12px;margin-top:2px}
+td.age{font-family:'IBM Plex Mono',monospace;white-space:nowrap}
+.money{font-family:'IBM Plex Mono',monospace;white-space:nowrap}
+.when{font-size:12.5px;color:var(--dim)}
+.chip{display:inline-block;padding:3px 9px;border-radius:99px;font-size:11.5px;font-weight:600;
+  white-space:nowrap;border:1px solid transparent}
+.c-open{background:var(--green-bg);color:var(--green);border-color:rgba(26,127,75,.25)}
+.c-watch{background:var(--blue-bg);color:var(--blue);border-color:rgba(29,93,140,.22)}
+.c-shut{background:var(--red-bg);color:var(--red);border-color:rgba(161,52,52,.22)}
+.c-alt{background:var(--plum-bg);color:var(--plum);border-color:rgba(122,59,94,.22)}
+.c-exp{background:var(--amber-bg);color:var(--amber);border-color:rgba(160,95,3,.24)}
+tr.dimmed td{opacity:.45}
+.tl{list-style:none;border-left:2px solid var(--border-strong);margin-left:6px;padding-left:20px}
+.tl li{position:relative;padding:0 0 16px 0;font-size:13.5px;line-height:1.6;color:var(--dim)}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:'';position:absolute;left:-26px;top:6px;width:9px;height:9px;border-radius:50%;
+  background:var(--surface);border:2px solid var(--teal)}
+.tl b{display:block;color:var(--text);font-family:'IBM Plex Mono',monospace;font-size:12px;
+  letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}
+ol.steps{counter-reset:s;list-style:none;display:grid;gap:12px}
+ol.steps li{counter-increment:s;border:1px solid var(--border);border-radius:11px;background:var(--surface);
+  padding:14px 16px 14px 52px;position:relative;font-size:13.5px;line-height:1.6;color:var(--dim)}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:13px;width:22px;height:22px;
+  border-radius:6px;background:var(--teal-bg);color:var(--teal);font-family:'IBM Plex Mono',monospace;
+  font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center}
+ol.steps b{display:block;color:var(--text);font-size:14px;margin-bottom:3px}
+.warn{border-left:3px solid var(--amber);background:var(--amber-bg);border-radius:0 10px 10px 0;
+  padding:14px 18px;font-size:13.5px;line-height:1.6;color:var(--text)}
+.warn b{display:block;margin-bottom:4px}
+.backlink{display:inline-block;margin-top:8px;font-size:13px;color:var(--teal);text-decoration:none;font-weight:600}
+.foot{margin-top:36px;padding-top:18px;border-top:1px solid var(--border);font-size:12.5px;
+  color:var(--faint);line-height:1.7;max-width:90ch}
+.foot a{color:var(--dim)}
+@media(max-width:760px){
+  .controls{gap:12px}
+  .field input,.field select{min-width:120px}
+  table{font-size:12.5px}
+  thead th,tbody td{padding:8px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div>
+    <h1>Mechanical MTech &rarr; Rs 1 lakh a month</h1>
+    <div class="sub">A shortlist built for one profile: 31 years old, MTech in Mechanical Engineering, 1 to 3 years of post-qualification experience, open category, target about Rs 1 lakh a month on the government or PSU route, India or abroad. Every age limit below is the number the notice itself prints, with the date it reckons age on.</div>
+    <div class="meta">Compiled 6 December 2026 &middot; 13 lanes &middot; 16 age ceilings checked</div>
+  </div>
+  <div class="statline">
+    <div class="stat"><b>1</b><span>Open today</span></div>
+    <div class="stat"><b>7</b><span>Next 12 months</span></div>
+  </div>
+</header>
+
+<h2><span class="kicker">The finding</span>The age wall is the whole story</h2>
+<p class="lede">The pay target is not the hard part. At 31 in the open category, almost every <b>entry-level</b> engineering job in the central government and the PSUs has already closed on age: engineering services caps at 30, ISRO at 28, BHEL at 27, NTPC at 27, GAIL at 26, NHPC at 30, SSC Junior Engineer at 30. An MTech adds two years to BHEL and nothing anywhere else. What stays open is the set of routes with higher ceilings, and those are the ones worth your next twelve months.</p>
+
+<table>
+<thead><tr><th>Route</th><th>Age cap (open category)</th><th>Where that leaves you at 31</th></tr></thead>
+<tbody>
+<tr><td class="role">UPSC ESE / IES (engineering services)</td><td class="age">30</td><td class="when">Closed. Notification 16 Sep 2026, prelims 31 Jan 2027; upper age 30 on 1 Jan 2027</td></tr>
+<tr><td class="role">ISRO Scientist / Engineer SC (GATE route)</td><td class="age">28</td><td class="when">Closed. Cap 28 on 17 Aug 2026, GATE 2025 or 2026 score</td></tr>
+<tr><td class="role">BHEL Engineer Trainee</td><td class="age">27 (29 with 2-year PG)</td><td class="when">Closed. MTech buys two years and stops at 29</td></tr>
+<tr><td class="role">NTPC Executive Trainee (GATE)</td><td class="age">27</td><td class="when">Closed</td></tr>
+<tr><td class="role">GAIL Executive Trainee (GATE 2027)</td><td class="age">26</td><td class="when">Closed. Also open only to 2026 graduates and 2026-27 final-year students</td></tr>
+<tr><td class="role">NPCIL Executive Trainee</td><td class="age">26</td><td class="when">Closed on age, though it does accept GATE 2025, 2026 or 2027</td></tr>
+<tr><td class="role">NHPC Trainee Engineer</td><td class="age">30</td><td class="when">Closed</td></tr>
+<tr><td class="role">NLC India GET / E-1 and E-2</td><td class="age">30</td><td class="when">Closed at E-1 and E-2; the E-3 grade at 32 is the door that stays open</td></tr>
+<tr><td class="role">DRDO Scientist B</td><td class="age">28</td><td class="when">Closed</td></tr>
+<tr><td class="role">SSC Junior Engineer</td><td class="age">30 (32 for CPWD and DG Lighthouses)</td><td class="when">Mostly closed; the two 32-year posts are the only window</td></tr>
+<tr><td class="role">Coal India Management Trainee</td><td class="age">30</td><td class="when">Closed, and the 2027 round is mining only</td></tr>
+<tr><td class="role">RRB Junior Engineer</td><td class="age">33</td><td class="when">OPEN - the only central entry-level route that still takes you</td></tr>
+<tr><td class="role">UPSC Civil Services</td><td class="age">32</td><td class="when">OPEN for one cycle if you were born on or after 2 Aug 1995</td></tr>
+<tr><td class="role">APPSC Assistant Executive Engineer</td><td class="age">44</td><td class="when">OPEN - the strongest fit</td></tr>
+<tr><td class="role">TGPSC Assistant Executive Engineer</td><td class="age">44</td><td class="when">OPEN</td></tr>
+<tr><td class="role">PSU experienced / lateral posts (E2 to E4)</td><td class="age">32 to 36</td><td class="when">OPEN - the lane that actually pays Rs 1 lakh or more</td></tr>
+</tbody>
+</table>
+
+<h2><span class="kicker">The arithmetic</span>What Rs 1 lakh a month actually means</h2>
+<p class="lede">In central government pay the number that matters is the pay level, not the gross someone quotes. At the current dearness-allowance rate a Level 10 post lands just under your target and a Level 11 post clears it. In the PSUs the equivalent is the E-2 and E-3 grades, where the IDA scale plus allowances puts the annual cost-to-company at Rs 14 to 17 lakh. That rules out Level 6 and Level 7 posts such as RRB Junior Engineer as a destination, though they remain a way in.</p>
+
+<table>
+<thead><tr><th>Level / grade</th><th>Basic or scale</th><th>Approximate monthly</th><th>Against your target</th></tr></thead>
+<tbody>
+<tr><td class="role">Level 6 (RRB JE)</td><td class="money">Rs 35,400</td><td class="money">approx Rs 55,000 - 65,000</td><td class="when">Below your target</td></tr>
+<tr><td class="role">Level 7</td><td class="money">Rs 44,900</td><td class="money">approx Rs 70,000 - 80,000</td><td class="when">Below your target</td></tr>
+<tr><td class="role">Level 10 (AEE, Scientist SC, IAS entry)</td><td class="money">Rs 56,100</td><td class="money">approx Rs 85,000 - 1,00,000</td><td class="when">At or just under target</td></tr>
+<tr><td class="role">Level 11</td><td class="money">Rs 67,700</td><td class="money">approx Rs 1,05,000 - 1,20,000</td><td class="when">Meets the target</td></tr>
+<tr><td class="role">PSU E-2 (IDA)</td><td class="money">Rs 50,000 - 1,60,000</td><td class="money">CTC about Rs 14.5 lakh a year</td><td class="when">Meets the target</td></tr>
+<tr><td class="role">PSU E-3 (IDA)</td><td class="money">Rs 60,000 - 1,80,000</td><td class="money">CTC about Rs 17.4 lakh a year</td><td class="when">Clears the target</td></tr>
+</tbody>
+</table>
+
+<h2><span class="kicker">The shortlist</span>Thirteen lanes, checked against your profile</h2>
+<div class="panel">
+  <h3>Check the list against your own date of birth</h3>
+  <div class="controls">
+    <div class="field">
+      <label for="dob">Date of birth</label>
+      <input type="date" id="dob" min="1980-01-01" max="2008-01-01">
+    </div>
+    <div class="field">
+      <label for="cat">Category</label>
+      <select id="cat">
+        <option value="OC">OC / general</option>
+        <option value="OBC">OBC (non-creamy layer)</option>
+        <option value="SC">SC</option>
+        <option value="ST">ST</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="exp">Experience (years)</label>
+      <select id="exp">
+        <option value="0">Under 1</option>
+        <option value="1">1</option>
+        <option value="2" selected>2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5 or more</option>
+      </select>
+    </div>
+  </div>
+  <div class="readout" id="readout">Enter your date of birth to see which lanes are actually open to you. Until then the table shows the age limit each notice prints.</div>
+</div>
+
+<table id="shortlist">
+<thead><tr><th>Role and body</th><th>Age cap</th><th>Pay</th><th>Experience</th><th>Next window</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr data-max="44" data-relax="all5" data-ref="2027-07-01" data-exp="0"><td class="role">Assistant Executive Engineer (Mechanical)<small>APPSC - Andhra Pradesh</small></td><td class="age">44 years</td><td><span class="money">Rs 57,100 - 1,47,760 (AP RPS 2022)</span><br><span class="when">approx Rs 85,000 - 1,00,000 gross</span></td><td class="when">None</td><td class="when">2027 cycle expected. The 2026 window (503 posts, incl. 21 AEE Mechanical in Water Resources) closed 22 Nov 2026</td><td><span class="chip c-watch">Watch - next cycle</span> <span class="chip c-watch js-verdict" style="display:none"></span></td></tr>
+<tr data-max="44" data-relax="all5" data-ref="2027-07-01" data-exp="0"><td class="role">Assistant Executive Engineer (Mechanical / Electrical / Civil)<small>TGPSC - Telangana</small></td><td class="age">44 years</td><td><span class="money">Rs 54,220 - 1,33,630 (TG RPS)</span><br><span class="when">approx Rs 80,000 - 95,000 gross</span></td><td class="when">None</td><td class="when">2026 cycle (290 posts) closed July 2026, exams Oct 2026. Next cycle expected 2027</td><td><span class="chip c-watch">Watch - next cycle</span> <span class="chip c-watch js-verdict" style="display:none"></span></td></tr>
+<tr data-max="42" data-relax="all5" data-ref="2027-07-01" data-exp="0"><td class="role">Deputy Collector, Commercial Tax Officer, Group-I / Group-II<small>APPSC and TGPSC</small></td><td class="age">42 years</td><td><span class="money">Level 10 - 11 (Rs 56,100 - 67,700 basic)</span><br><span class="when">approx Rs 90,000 - 1,15,000 gross</span></td><td class="when">None</td><td class="when">APPSC Group-II 37/2026 (686 posts) closed 30 Nov 2026. Group-I and Group-II next cycles expected 2027</td><td><span class="chip c-watch">Watch - next cycle</span> <span class="chip c-watch js-verdict" style="display:none"></span></td></tr>
+<tr data-max="32" data-relax="std" data-ref="2027-08-01" data-exp="0"><td class="role">Civil Services 2027 (IAS / IPS / IRS / IFS)<small>Union Public Service Commission</small></td><td class="age">32 years</td><td><span class="money">Level 10 onwards (Rs 56,100 basic plus allowances)</span><br><span class="when">approx Rs 95,000 - 1,15,000 gross at entry</span></td><td class="when">None</td><td class="when">Notification 13 Jan 2027, apply by 2 Feb 2027. Age limit 32 as on 1 Aug 2027, so you must be born on or after 2 Aug 1995</td><td><span class="chip c-watch">One attempt - verify your date of birth</span> <span class="chip c-watch js-verdict" style="display:none"></span></td></tr>
+<tr data-max="32" data-relax="std" data-ref="2026-11-01" data-exp="3"><td class="role">Executive, E3 grade (Deputy Manager)<small>NLC India Limited, Advt 11/2026</small></td><td class="age">32 years</td><td><span class="money">Rs 60,000 - 1,80,000 (CTC about Rs 17.4 lakh a year)</span><br><span class="when">approx Rs 1,45,000 CTC</span></td><td class="when">3 years</td><td class="when">OPEN NOW - 145 posts across 25 posts from E2 to E7. Registration closes 19 Dec 2026, final submission 22 Dec 2026</td><td><span class="chip c-open">Open now - check the post-wise discipline and experience</span> <span class="chip c-watch js-verdict" style="display:none"></span></td></tr>
+<tr data-max="33" data-relax="std" data-ref="2026-09-01" data-exp="1"><td class="role">Senior Engineer (Mechanical), E-2, fixed tenure<small>Solar Energy Corporation of India (SECI)</small></td><td class="age">33 years</td><td><span class="money">Rs 9.9 - 11.7 lakh a year</span><br><span class="when">approx Rs 83,000 - 97,000</span></td><td class="when">1 year</td><td class="when">2026 round closed Aug-Sep 2026. Recurs roughly yearly and takes 1 year of post-qualification experience</td><td><span class="chip c-watch">Watch - recurs</span> <span class="chip c-watch js-verdict" style="display:none"></span></td></tr>
+<tr data-max="35" data-relax="std" data-ref="2026-06-01" data-exp="4"><td class="role">Senior Engineer E-III, fixed tenure (Mechanical)<small>Bharat Electronics Limited (BEL)</small></td><td class="age">35 years</td><td><span class="money">Rs 50,000 - 1,60,000</span><br><span class="when">approx Rs 1,20,000 CTC</span></td><td class="when">4 years</td><td class="when">Unit-wise adverts through the year (Panchkula, Ghaziabad, Bengaluru, Hyderabad). Needs 4 years of post-qualification experience</td><td><span class="chip c-watch">Watch - rolling</span> <span class="chip c-watch js-verdict" style="display:none"></span></td></tr>
+<tr data-max="32" data-relax="std" data-ref="2026-05-25" data-exp="4"><td class="role">Engineer (Contracts and Materials), E-2<small>NTPC Limited</small></td><td class="age">32 years</td><td><span class="money">Rs 50,000 - 1,60,000 IDA</span><br><span class="when">approx Rs 1,20,000 CTC</span></td><td class="when">4 years</td><td class="when">Advt 06B/26 closed May 2026. Needs 4 years of executive experience, 2 of them in contracts or procurement</td><td><span class="chip c-watch">Watch - recurs</span> <span class="chip c-watch js-verdict" style="display:none"></span></td></tr>
+<tr data-max="34" data-relax="std" data-ref="2026-04-01" data-exp="3"><td class="role">Technical Officer / experienced engineer<small>BPCL</small></td><td class="age">34 years</td><td><span class="money">E-grade IDA scale</span><br><span class="when">approx Rs 1,00,000 - 1,30,000</span></td><td class="when">3 years</td><td class="when">2026 experienced-professionals round closed. Recurs through the year</td><td><span class="chip c-watch">Watch - recurs</span> <span class="chip c-watch js-verdict" style="display:none"></span></td></tr>
+<tr data-max="33" data-relax="std" data-ref="2027-01-01" data-exp="0"><td class="role">Junior Engineer (Mechanical), Level 6<small>Railway Recruitment Boards, CEN 04/2026</small></td><td class="age">33 years</td><td><span class="money">Level 6, Rs 35,400 basic</span><br><span class="when">approx Rs 55,000 - 65,000 gross</span></td><td class="when">None</td><td class="when">CEN 04/2026 (3,993 posts, later revised to 4,487) closed Sept 2026, CBT dates running now. Next CEN expected 2027-28</td><td><span class="chip c-watch">Watch - next cycle. Pay is below your target</span> <span class="chip c-watch js-verdict" style="display:none"></span></td></tr>
+<tr data-max="30" data-relax="std" data-ref="2026-12-26" data-exp="0"><td class="role">Trainee Engineer (Mechanical), E-2<small>NHPC Limited</small></td><td class="age">30 years</td><td><span class="money">Rs 50,000 - 1,60,000 IDA</span><br><span class="when">approx Rs 1,20,000 CTC</span></td><td class="when">None</td><td class="when">205 posts (53 mechanical) open until 26 Dec 2026, but the age cap is 30 on 26 Dec 2026</td><td><span class="chip c-shut">Closed to you on age</span> <span class="chip c-watch js-verdict" style="display:none"></span></td></tr>
+<tr data-max="27" data-relax="std" data-ref="2026-11-01" data-exp="0"><td class="role">Engineer Trainee (Mechanical)<small>BHEL</small></td><td class="age">27 years</td><td><span class="money">E-1 / E-2 IDA scale</span><br><span class="when">approx Rs 85,000 - 1,00,000</span></td><td class="when">None</td><td class="when">200 posts (80 mechanical) open until 28 Dec 2026. Cap is 27 years, or 29 for a two-year full-time postgraduate degree, so an MTech gets you to 29 and no further</td><td><span class="chip c-shut">Closed to you on age</span> <span class="chip c-watch js-verdict" style="display:none"></span></td></tr>
+<tr data-max="99" data-relax="none" data-ref="2027-01-01" data-exp="3"><td class="role">Mechanical engineer, EPC / O and M contractor<small>Gulf EPC and operator contractors (Saudi Arabia, UAE, Qatar, Oman)</small></td><td class="age">No statutory cap</td><td><span class="money">Tax-free salary in local currency</span><br><span class="when">approx Rs 1.5 - 2.5 lakh equivalent at 3-5 years experience</span></td><td class="when">3 years</td><td class="when">Rolling. Not a government route - this replaces the PSU goal rather than adding to it</td><td><span class="chip c-alt">Alternative, not a PSU lane</span> <span class="chip c-watch js-verdict" style="display:none"></span></td></tr>
+</tbody>
+</table>
+
+<h2><span class="kicker">The calendar</span>The next twelve months, in order</h2>
+<ul class="tl">
+<li><b>Dec 2026</b>NLC India Advt 11/2026 closes 19 Dec (registration), 22 Dec (final submission) - the one window open to you today. NHPC closes 26 Dec and BHEL 28 Dec, both age-barred.</li>
+<li><b>Jan 2027</b>UPSC CSE 2027 notification on 13 Jan; GATE 2027 city slip on 4 Jan; GATE 2027 admit card due this month.</li>
+<li><b>Feb 2027</b>CSE 2027 applications close 2 Feb. GATE 2027 runs 6, 7, 13, 14, 20 and 21 Feb. GAIL opens its ET window on 17 Feb - not for you on age, but watch what other PSUs publish.</li>
+<li><b>Mar 2027</b>GATE 2027 result on 19 Mar. PSU executive-trainee applications follow, almost all capped at 26 to 30.</li>
+<li><b>Apr - Jun 2027</b>The state season. APPSC and TGPSC engineering notifications and Group-I / Group-II prelims usually land in this window; CSE Prelims on 23 May.</li>
+<li><b>Jul - Sep 2027</b>GATE 2028 registration opens around Aug-Sep. SSC JE 2027 notification around Sep (only the 32-year posts). State AEE written exams.</li>
+<li><b>Oct - Dec 2027</b>APPSC AEE window, which ran 2 to 22 Nov in 2026, recurs here. PSU lateral rounds for E2 to E4 with 3 to 4 years experience.</li>
+</ul>
+
+<h2><span class="kicker">What to do</span>Five things, starting this month</h2>
+<ol class="steps">
+<li><b>Settle the age question first</b>Your exact date of birth decides three of these lanes. If you were born on or after 2 Aug 1995 you have one Civil Services attempt in 2027. Every notice fixes its own cut-off date, so check the date of birth printed in each one, not the age in years.</li>
+<li><b>Decide on NLC by 19 December</b>Advt 11/2026 is the only PSU window open to you this month and the E-3 grade clears your pay target comfortably. Open the notice, find the mechanical posts, and check the post-qualification experience each one asks for before you pay the Rs 854 fee.</li>
+<li><b>Start APPSC AEE preparation now, not in April</b>It is a written exam with its own syllabus, not a GATE score. The 2026 round carried 503 posts including 21 AEE (Mechanical) in Water Resources, and the paper rewards steady preparation over six months.</li>
+<li><b>Fix your paper trail</b>Mark sheets showing 60 or 65 percent, the MTech certificate, and experience letters with exact joining and relieving dates. Every PSU lateral advert asks for these as on a stated crucial date, and a missing relieving letter fails verification.</li>
+<li><b>Treat experience as the unlock</b>You are at 1 to 3 years. The E-3 and E-4 lateral posts that pay Rs 1.2 to 1.7 lakh a year ask for 3 to 4 years. Every year you add opens a wider set of doors than any single exam will.</li>
+</ol>
+
+<div class="warn">
+  <b>Two assumptions to check before you rely on any of this</b>
+  Open category is assumed from "OC", so no age relaxation is applied anywhere. If you hold an OBC (non-creamy layer), SC or ST certificate the picture changes a great deal: engineering services reopens at 33 or 35, ISRO at 31 or 33, BHEL at 30 or 32, and SSC Junior Engineer at 33 or 35. Second, your exact date of birth decides the Civil Services lane, because the cap is 32 as on 1 August 2027, which means born on or after 2 August 1995. Fix both of those, then work down the list.
+</div>
+
+<div class="foot">
+  <p>Sources are the notices themselves: UPSC notification 02/2027 for the Engineering Services Examination 2027 and the UPSC Programme of Examinations 2027; the GATE 2027 information brochure from IIT Madras; the GAIL Executive Trainee notice dated 1 September 2026; the ISRO ICRB advertisement 02(EMC-CEPO)/2026; SSC's Junior Engineer Examination 2026 notice; RRB CEN 04/2026; APPSC notification 27/2026 and TGPSC notifications 01 and 02/G/RB/2026; NLC India Advt 11/2026; NHPC NH/Talent Acquisition/07/2026; BHEL Engineer Trainee 2026; and the 2026 lateral rounds at NTPC, SECI, BEL and BPCL.</p>
+  <p>Salary figures marked "approx" are estimates from the basic pay or IDA scale plus prevailing dearness allowance and house-rent allowance, and will differ by city and posting. Vacancy counts, fees and dates change often. Confirm on the official portal linked from each row before you pay a fee or book travel. This is a compilation for one person, not a promise of selection, and not legal or financial advice.</p>
+  <a class="backlink" href="../index.html">&larr; Back to Opportunity Tracker</a>
+</div>
+
+</div>
+<script>
+(function () {
+  var relaxStd = { OC: 0, OBC: 3, SC: 5, ST: 5 };
+  var relaxAll5 = { OC: 0, OBC: 5, SC: 5, ST: 5 };
+
+  function ageOn(dob, ref) {
+    var a = ref.getUTCFullYear() - dob.getUTCFullYear();
+    var m = ref.getUTCMonth() - dob.getUTCMonth();
+    if (m < 0 || (m === 0 && ref.getUTCDate() < dob.getUTCDate())) a--;
+    return a;
+  }
+
+  function run() {
+    var dobVal = document.getElementById('dob').value;
+    var cat = document.getElementById('cat').value;
+    var exp = parseInt(document.getElementById('exp').value, 10);
+    var rows = document.querySelectorAll('#shortlist tbody tr');
+    var out = document.getElementById('readout');
+
+    if (!dobVal) {
+      rows.forEach(function (tr) {
+        var v = tr.querySelector('.js-verdict');
+        v.style.display = 'none';
+        tr.classList.remove('dimmed');
+      });
+      out.innerHTML = 'Enter your date of birth to see which lanes are actually open to you. Until then the table shows the age limit each notice prints.';
+      return;
+    }
+
+    var dob = new Date(dobVal + 'T00:00:00Z');
+    var open = 0, barred = 0, expShort = 0;
+
+    rows.forEach(function (tr) {
+      var max = parseInt(tr.getAttribute('data-max'), 10);
+      var ref = new Date(tr.getAttribute('data-ref') + 'T00:00:00Z');
+      var need = parseInt(tr.getAttribute('data-exp'), 10);
+      var mode = tr.getAttribute('data-relax');
+      var table = (mode === 'all5') ? relaxAll5 : relaxStd;
+      var bonus = (mode === 'none') ? 0 : table[cat];
+      var age = ageOn(dob, ref);
+      var v = tr.querySelector('.js-verdict');
+      var label, cls;
+
+      if (max >= 90) {
+        label = 'No age cap';
+        cls = 'c-alt';
+      } else if (age > max + bonus) {
+        label = 'Age-barred by ' + (age - max - bonus);
+        cls = 'c-shut';
+      } else if (exp < need) {
+        label = 'Needs ' + need + ' yr experience';
+        cls = 'c-exp';
+      } else {
+        label = 'Eligible';
+        cls = 'c-open';
+      }
+
+      v.textContent = label;
+      v.className = 'chip js-verdict ' + cls;
+      v.style.display = 'inline-block';
+      tr.classList.remove('dimmed');
+
+      if (cls === 'c-shut') barred++;
+      else if (cls === 'c-exp') expShort++;
+      else open++;
+    });
+
+    out.innerHTML = 'At <b>' + ageOn(dob, new Date()) + ' years</b> today: <b>' + open +
+      ' of ' + rows.length + '</b> lanes are open on age and experience, <b>' + expShort +
+      '</b> need more experience, and <b>' + barred + '</b> are closed on age. Age is checked on each notice own cut-off date, not today.';
+  }
+
+  ['dob', 'cat', 'exp'].forEach(function (id) {
+    document.getElementById(id).addEventListener('input', run);
+    document.getElementById(id).addEventListener('change', run);
+  });
+  run();
+})();
+</script>
+</body>
+</html>
