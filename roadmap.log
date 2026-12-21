@@ -1,5 +1,6 @@
-dated lanes: 3 | open today: 1 | 17 Dec 2026
-  executive-e3-grade-deputy-manager: 2026-12-19 -> Closes in 2 days
-  trainee-engineer-mechanical-e-2: 2026-12-26 -> Closes in 9 days
-  engineer-trainee-mechanical: 2026-12-28 -> Closes in 11 days
+dated lanes: 3 | open today: 0 | 21 Dec 2026
+  executive-e3-grade-deputy-manager: 2026-12-19 -> Closed 19 Dec 2026
+  executive-e3-grade-deputy-manager: status -> Closed 19 Dec 2026
+  trainee-engineer-mechanical-e-2: 2026-12-26 -> Closes in 5 days
+  engineer-trainee-mechanical: 2026-12-28 -> Closes in 7 days
 rewrote /home/runner/work/opportunity-tracker/opportunity-tracker/personal-roadmap/Mechanical_Career_Roadmap.html

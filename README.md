@@ -4,7 +4,7 @@ Scholarships, fellowships, internships, government notifications, live exam noti
 
 Everything here is compiled from official portals and published coverage, then organised into eight datasets. Each dataset comes as an **Excel workbook** (filterable), a **CSV** (reusable anywhere) and an **interactive HTML page** — and every HTML page now includes a **personal eligibility check**.
 
-Last updated: **17 December 2026**.
+Last updated: **21 December 2026**.
 
 ---
 
