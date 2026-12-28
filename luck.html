@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feeling lucky? · Nagarjuna ASV</title>
+<meta name="description" content="Spin the wheel. Every wedge is a real number from the work of Nagarjuna ASV, product manager and applied-AI builder.">
+<style>
+  :root{
+    --bg:#0a1120; --panel:#0e1a2d; --panel2:#0b1626; --border:#25406a;
+    --accent:#4cc9f0; --amber:#f4b942; --green:#56d364;
+    --text:#e6edf7; --muted:#8ea6c8; --dim:#6a83a6;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(900px 500px at 50% -10%, rgba(76,201,240,.14), transparent 60%),
+      radial-gradient(circle at 1.5px 1.5px, #16243c 1px, transparent 1.2px) 0 0/24px 24px,
+      var(--bg);
+    color:var(--text);
+    font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;
+    min-height:100vh; padding:28px 18px 60px;
+  }
+  main{max-width:760px;margin:0 auto}
+  .back{
+    display:inline-block;color:var(--muted);text-decoration:none;font-size:14px;
+    border:1px solid var(--border);border-radius:999px;padding:6px 14px;
+  }
+  .back:hover{color:var(--text);border-color:var(--accent)}
+  h1{font-size:clamp(34px,7vw,56px);line-height:1.02;margin:26px 0 10px;letter-spacing:-.5px}
+  .sub{color:var(--muted);font-size:clamp(15px,2.4vw,18px);margin:0 0 26px;max-width:56ch}
+  .stage{display:flex;flex-direction:column;align-items:center;gap:22px}
+  .wheel-wrap{position:relative;width:min(420px,86vw);aspect-ratio:1/1}
+  #wheel{width:100%;height:100%;display:block;transform:rotate(0deg);
+    transition:transform 4.4s cubic-bezier(.16,.84,.24,1);
+    filter:drop-shadow(0 18px 40px rgba(76,201,240,.12));}
+  .pointer{
+    position:absolute;top:-6px;left:50%;transform:translateX(-50%);
+    width:0;height:0;border-left:12px solid transparent;border-right:12px solid transparent;
+    border-top:22px solid var(--amber);filter:drop-shadow(0 2px 6px rgba(0,0,0,.6));
+  }
+  .spin-btn{
+    appearance:none;border:1.5px solid var(--accent);background:#12243c;color:var(--accent);
+    font:inherit;font-weight:700;font-size:18px;padding:14px 34px;border-radius:999px;cursor:pointer;
+    transition:transform .15s ease, background .2s ease, opacity .2s;
+  }
+  .spin-btn:hover:not(:disabled){background:#173251;transform:translateY(-2px)}
+  .spin-btn:disabled{opacity:.5;cursor:progress}
+  .luck{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:14px;width:min(420px,86vw)}
+  .bar{flex:1;height:8px;border-radius:99px;background:#12233d;border:1px solid var(--border);overflow:hidden}
+  .bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--green));transition:width .9s ease}
+  .luck b{color:var(--text);min-width:52px;text-align:right;font-variant-numeric:tabular-nums}
+  .result{
+    display:none;margin-top:30px;border:1px solid var(--border);border-radius:18px;
+    background:linear-gradient(180deg,#101e34,#0b1626);padding:26px 26px 22px;
+  }
+  .result.show{display:block;animation:rise .4s ease both}
+  @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  .kicker{font-size:12px;letter-spacing:2px;font-weight:700;color:var(--accent);margin:0 0 6px}
+  .stat{font-size:clamp(40px,9vw,64px);font-weight:800;color:var(--amber);line-height:1;margin:0}
+  .r-title{font-size:clamp(18px,3vw,22px);font-weight:700;margin:10px 0 8px}
+  .r-text{color:var(--muted);font-size:16px;line-height:1.55;margin:0}
+  .r-extra{margin:16px 0 0;font-size:14px;color:var(--dim)}
+  .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  .cta a{
+    text-decoration:none;font-size:14px;font-weight:600;padding:10px 18px;border-radius:999px;
+    border:1px solid var(--border);color:var(--text);background:#0e1a2d;
+  }
+  .cta a.primary{border-color:var(--accent);color:var(--accent);background:#12243c}
+  .cta a:hover{transform:translateY(-1px)}
+  footer{margin-top:34px;color:var(--dim);font-size:13px;text-align:center}
+  footer a{color:var(--muted)}
+  @media (prefers-reduced-motion: reduce){#wheel{transition:none}.result.show{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="https://github.com/ArjunTheUnique">← ArjunTheUnique</a>
+  <h1>Feeling lucky?</h1>
+  <p class="sub">Spin the wheel. Every wedge is a real number from the work above — 8 outcomes, one click, no sign-up.</p>
+
+  <div class="stage">
+    <div class="wheel-wrap">
+      <div class="pointer" aria-hidden="true"></div>
+      <svg id="wheel" viewBox="0 0 400 400" role="img" aria-label="Wheel with eight outcomes"></svg>
+    </div>
+    <button id="spin" class="spin-btn" type="button">Spin the wheel</button>
+    <div class="luck">
+      <span>Luck today</span>
+      <div class="bar"><i id="luckBar"></i></div>
+      <b id="luckNum">—</b>
+    </div>
+  </div>
+
+  <section id="result" class="result" aria-live="polite">
+    <p class="kicker">YOU LANDED ON</p>
+    <p class="stat" id="rStat"></p>
+    <h2 class="r-title" id="rTitle"></h2>
+    <p class="r-text" id="rText"></p>
+    <p class="r-extra" id="rExtra"></p>
+    <div class="cta">
+      <a class="primary" href="mailto:nagarjuna.asv@gmail.com">Email me</a>
+      <a href="https://github.com/ArjunTheUnique">GitHub profile</a>
+    </div>
+  </section>
+
+  <footer>
+    Nagarjuna ASV · Product Manager, Applied AI · <a href="mailto:nagarjuna.asv@gmail.com">nagarjuna.asv@gmail.com</a>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var OUTCOMES = [
+    { label: "20–23%", stat: "20–23%", title: "Test failures removed",
+      text: "Led an architecture change on the NX Routing port object — a component shared by five design teams — instead of another patch. 4 of 5 teams unblocked, 8% fewer user clicks.",
+      extra: "Siemens Digital Industries Software · NX Routing · 2023–2025" },
+    { label: "400+", stat: "400+", title: "Consented participants",
+      text: "Planned image-data sampling for a computer-vision health product and enrolled 400+ consented participants in phased tests, with A/B testing on the release.",
+      extra: "Health-tech startup (stealth) · Product & Research Lead · 2025" },
+    { label: "7 colleges", stat: "7", title: "Colleges running C3",
+      text: "The Competent Career Crafting programme, built on Stanford Life Design methods, is live with 7 colleges — funnel built end to end: landing page, WhatsApp registration, UPI payments, Apps Script tracking.",
+      extra: "Ṛtam · Founder & Product Lead · 2026 → now" },
+    { label: "250+", stat: "250+", title: "Pilots of the assessment",
+      text: "Built an interest and aptitude assessment that points students and working professionals to courses and skills, and piloted it with 250+ people online and offline.",
+      extra: "Ṛtam · Co-founder · 2025–2026" },
+    { label: "6–11%", stat: "6–11%", title: "Faster loading",
+      text: "Cut part-loading time for elbow-heavy assemblies of 1,000+ parts in NX 2506 by retuning data structures and queries.",
+      extra: "Siemens Digital Industries Software · 2025" },
+    { label: "1,800", stat: "1,800", title: "Test cases rewritten",
+      text: "Separated reusable code from a shelved project, rewrote 1,800 legacy test cases, and fixed a mass-to-bend calculation bug. It became the regression baseline for later releases.",
+      extra: "Siemens Digital Industries Software · Intern, 2022–2023" },
+    { label: "LLM → CAD", stat: "Text → CAD", title: "An LLM prototype that builds parts",
+      text: "At the November 2023 hackathon: turns text commands into NX routing parts, predicting the next likely component from earlier design scripts and neighbouring geometry.",
+      extra: "Siemens hackathon · November 2023" },
+    { label: "1,000+", stat: "1,000+", title: "Young people mentored",
+      text: "Organised 15+ youth development camps as a Sri Aurobindo Society youth coordinator since 2017, and trained 120+ educators across Andhra Pradesh and Telangana.",
+      extra: "Sri Aurobindo Society · 2017 → now" }
+  ];
+
+  var N = OUTCOMES.length, SEG = 360 / N;
+  var wheel = document.getElementById("wheel");
+  var btn = document.getElementById("spin");
+  var result = document.getElementById("result");
+  var rStat = document.getElementById("rStat"), rTitle = document.getElementById("rTitle");
+  var rText = document.getElementById("rText"), rExtra = document.getElementById("rExtra");
+  var luckNum = document.getElementById("luckNum"), luckBar = document.getElementById("luckBar");
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function pt(a, r) {
+    var rad = (a - 90) * Math.PI / 180;
+    return [200 + r * Math.cos(rad), 200 + r * Math.sin(rad)];
+  }
+  function buildWheel() {
+    var ns = "http://www.w3.org/2000/svg", html = "";
+    for (var i = 0; i < N; i++) {
+      var a0 = i * SEG, a1 = a0 + SEG;
+      var p0 = pt(a0, 184), p1 = pt(a1, 184);
+      var fill = i % 2 === 0 ? "#1d3f63" : "#152b45";
+      html += '<path d="M200,200 L' + p0[0].toFixed(1) + ',' + p0[1].toFixed(1) +
+              ' A184,184 0 0 1 ' + p1[0].toFixed(1) + ',' + p1[1].toFixed(1) +
+              ' Z" fill="' + fill + '" stroke="#0e1a2d" stroke-width="2"/>';
+      var mid = a0 + SEG / 2;
+      var flip = mid > 90 && mid < 270 ? ' transform="rotate(180 200 102)"' : '';
+      html += '<g transform="rotate(' + mid + ' 200 200)"><text x="200" y="102" text-anchor="middle" ' +
+              'font-size="19" font-weight="700" fill="#e6edf7"' + flip + '>' + OUTCOMES[i].label + '</text></g>';
+    }
+    html += '<circle cx="200" cy="200" r="184" fill="none" stroke="#4cc9f0" stroke-width="3" opacity=".65"/>';
+    html += '<circle cx="200" cy="200" r="52" fill="#0e1a2d" stroke="#4cc9f0" stroke-width="2.5"/>';
+    html += '<text x="200" y="195" text-anchor="middle" font-size="13" font-weight="800" fill="#4cc9f0" letter-spacing="1">SPIN</text>';
+    html += '<text x="200" y="214" text-anchor="middle" font-size="11" fill="#8ea6c8">to find luck</text>';
+    wheel.innerHTML = html;
+  }
+
+  var rotation = 0, spinning = false, spins = 0;
+
+  function spin() {
+    if (spinning) return;
+    spinning = true;
+    btn.disabled = true;
+    result.classList.remove("show");
+
+    var idx = Math.floor(Math.random() * N);
+    // land the centre of wedge idx under the pointer (pointer is at 12 o'clock)
+    var target = 360 * 5 + (360 - (idx * SEG + SEG / 2));
+    var delta = ((target - (rotation % 360)) % 360 + 360) % 360;
+    rotation += 360 * 5 + delta;
+    wheel.style.transition = reduce ? "none" : "";
+    wheel.style.transform = "rotate(" + rotation + "deg)";
+
+    var done = function () {
+      spinning = false;
+      btn.disabled = false;
+      spins += 1;
+      show(idx);
+    };
+    if (reduce) { setTimeout(done, 30); } else { setTimeout(done, 4500); }
+  }
+
+  function show(idx) {
+    var o = OUTCOMES[idx];
+    rStat.textContent = o.stat;
+    rTitle.textContent = o.title;
+    rText.textContent = o.text;
+    rExtra.textContent = o.extra;
+    var luck = 60 + Math.floor(Math.random() * 40);
+    luckNum.textContent = luck + "/100";
+    luckBar.style.width = luck + "%";
+    result.classList.add("show");
+    btn.textContent = "Spin again";
+    if (spins === 1) result.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" });
+  }
+
+  buildWheel();
+  btn.addEventListener("click", spin);
+  wheel.addEventListener("click", spin);
+  wheel.style.cursor = "pointer";
+})();
+</script>
+</body>
+</html>
