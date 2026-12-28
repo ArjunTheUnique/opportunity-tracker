@@ -1,0 +1,32 @@
+name: Refresh profile counters
+
+# Rebuilds profile/assets/github-counters.svg with live GitHub numbers
+# so the portfolio page at /profile/ shows current repos, contributions,
+# followers and stars.
+
+on:
+  schedule:
+    - cron: '45 2 * * *'   # 08:15 IST, every morning
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  counters:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Rebuild profile/assets/github-counters.svg
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/refresh_profile_counters.py
+      - name: Commit if it changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile/assets/github-counters.svg
+          git diff --cached --quiet && echo "no change" || (git commit -m "chore: refresh profile counters" && git push)
